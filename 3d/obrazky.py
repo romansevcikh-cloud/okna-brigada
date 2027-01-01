@@ -9,8 +9,11 @@ def uloz(im,jm,q=80): im.save(W+jm+'.webp',quality=q,method=6); print(jm,im.size
 def zrno(im): a=np.asarray(im).astype(np.float32); g=np.random.default_rng(1).normal(0,1.6,a.shape[:2])[...,None]; return Image.fromarray((a+g).clip(0,255).astype('uint8'))
 for a,b in (('uvod-s0','uvod-sirka'),('uvod-v0','uvod-vyska')):
     if ma(a+'.png'): uloz(zrno(tep(Image.open(R+a+'.png').convert('RGB'))),b,80)
-for a,b,q in (('venku','venku',78),('uvnitr','uvnitr',78),('terasa-spina','terasa-spina',74),('terasa-cista','terasa-cista',74)):
+for a,b,q in (('venku','venku',78),('terasa-spina','terasa-spina',74),('terasa-cista','terasa-cista',74)):
     if ma(a+'.png'): uloz(tep(Image.open(R+a+'.png').convert('RGB')),b,q)
+if ma('uvnitr.png','popredi.png'):
+    u=np.asarray(Image.open(R+'uvnitr.png').convert('RGB')).copy(); r=u[866:884]; r[r.max(-1)<60]=(118,117,112); u=Image.fromarray(u) # černá škvíra mezi rámem a parapetem
+    uloz(tep(u),'uvnitr',78); p=tep(u); p.putalpha(Image.open(R+'popredi.png').getchannel('A')); uloz(p.crop((1030,250,1450,890)),'popredi',80)
 if ma('dum.png'): d=Image.open(R+'dum.png'); q=tep(d.convert('RGB')); q.putalpha(d.getchannel('A')); uloz(q,'dum',80)
 if ma('sterka.png'): uloz(Image.open(R+'sterka.png'),'sterka',88)
 if ma('pena.png'): Image.open(R+'pena.png').resize((900,750),Image.LANCZOS).save(W+'pena.webp',quality=42,alpha_quality=55,method=6)

@@ -17,7 +17,9 @@ kvadr((.5,3.44,1.35),(1.3,3.49,2.25),mat('ramek',(.02,.02,.02),.4),.004); kvadr(
 lx=2.3 if tvar=='na_sirku' else 2.05 # lampa nesmí být za sloupkem okna
 valec((lx,2.4,2.3),(lx,2.4,2.9),.006,M['cerna'],n=8); valec((lx,2.4,2.08),(lx,2.4,2.32),.2,mat('stin',(.8,.79,.74),.7,Emission_Color=(1,.8,.55,1),Emission_Strength=1.2),.13)
 if stin: strom(-5.9 if tvar=='na_sirku' else -4.1,-5.2,-1,6.6,.5,9500,L,K,5,.15)
-for i,(x,y,v) in enumerate(((-12,-22,7),(9.5,-24,6.5),(16,-25,8),(-19,-26,8))): strom(x,y,-1.2,v,.7,16000,L,K,20+i,.3)
+for i,(x,y,v) in enumerate(((-12,-22,7),(9.5,-24,6.5),(16,-25,8),(-19,-26,8))):
+    if tvar=='na_sirku' and i==1: continue # jeho odraz by se ve skle pletl s kytkou na parapetu
+    strom(x,y,-1.2,v,.7,16000,L,K,20+i,.3)
 kvadr((-40,-60,-1.3),(40,-.4,-1.2),mat('zem',(.13,.145,.10),.95),0)
 obloha(40,-38,.40,.56,5.2,.6)
 if tvar=='na_sirku': cam=kamera((.02,-7.2,.45),(.02,0,.45),50); cam.data.shift_y=1.15/5.3; cam.data.sensor_width=36; cam.data.lens=36*7.2/5.3

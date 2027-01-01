@@ -1,6 +1,7 @@
 import sys
 from dilna import *
-# pul.py <sirka> <vyska> <vzorku> <vystup> <venku|uvnitr>: stejné okno zvenku a zevnitř, rámy na sebe sedí
+# pul.py <sirka> <vyska> <vzorku> <vystup> <venku|uvnitr|popredi>: stejné okno zvenku a zevnitř, rámy na sebe sedí
+# popredi = jen závěs a kytka na průhledném pozadí, aby pěna na webu zůstala za nimi
 W,H,vz,ven,kde=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]),sys.argv[4],sys.argv[5]
 s=nova(W,H,vz,.68); M=materialy(); x0,x1,z0,z1=-1.1,1.1,.85,2.35; ZB=1.55; V=2.5; SIR=V*W/H
 stena(-6,6,-1,5,[(x0,x1,z0,z1)],.34,M['omitka']); okno(x0,x1,z0,z1,M); parapet(x0,x1,z0,M)
@@ -16,6 +17,7 @@ else:
     stena(-6,6,0,2.9,[(x0,x1,z0,z1)],.01,zed,.34)
     kvadr((x0-.06,.19,z0-.035),(x1+.06,.60,z0),M['ram'],.008)
     for a,b in (((-6,.34,-.05),(6,6,0)),((-6,.34,2.9),(6,8,2.95)),((-6,7.9,0),(6,8,2.9)),((-6,.34,0),(-5.9,8,2.9)),((5.9,.34,0),(6,8,2.9))): kvadr(a,b,mat('svetla',(.8,.79,.75),.9),0)
+    pozadi=set(D.objects)
     # závěs na levé straně okna (při pohledu zevnitř vpravo)
     l=mat('latka',(.84,.83,.78),.95); u=U(l); tr=u.n('BsdfTranslucent',{'Color':(.9,.88,.82,1)}).outputs[0]; u.l(u.n('MixShader',{0:.45,1:u.b.outputs[0],2:tr}).outputs[0],[n for n in u.t.nodes if n.type=='OUTPUT_MATERIAL'][0].inputs[0])
     N=300; Vv=[];F=[]
@@ -24,6 +26,7 @@ else:
     for i in range(N): F.append((2*i,2*i+2,2*i+3,2*i+1))
     objekt('zaves',Vv,F,l,True); valec((-1.9,.68,2.6),(1.9,.68,2.6),.014,M['mosaz'])
     hl=mat('hlina',(.55,.24,.13),.8); valec((-.52,.42,z0),(-.52,.42,z0+.15),.062,hl,.085); strom(-.52,.42,z0+.13,.42,.20,520,L,K,7,.12)
+    popredi=set(D.objects)-pozadi
     # zahrada
     travnik(-14,14,-26,-.5,-1.0,90000,5,.12)
     kvadr((-30,-60,-1.2),(30,-.4,-1.1),trava_mat(),0)
@@ -38,5 +41,7 @@ else:
     svetlo((0,6,2.5),(0,.3,1.4),150,3.5,(1,.97,.93))
     s.view_settings.exposure=.65
     cam=kamera((0,.34+7.2,1.55),(0,0,1.55),50); cam.data.lens=36*7.2/SIR
-    k=D.objects.remove
+    if kde=='popredi':
+        for o in D.objects: o.hide_render = o.type=='MESH' and o not in popredi
+        s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'
 uloz(ven)

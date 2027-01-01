@@ -326,7 +326,7 @@ main > .cenik {
 .venku > img {
   right: calc(var(--w) / -2);
 }
-.uvnitr > img {
+.uvnitr > img:first-child {
   left: calc(var(--w) / -2);
 }
 /* Poloha skla v obrázcích jako díl jejich šířky a výšky. Změřeno na vykreslené scéně 3d/pul.py. */
@@ -349,6 +349,13 @@ main > .cenik {
   --sklo-nad-stredem: 0.2712;
   left: calc(var(--w) * var(--sklo-od-stredu));
   --zpozdeni: 1.5s;
+}
+/* Kytka a závěs stojí před sklem, pěna i stěrka jsou proto pod nimi. Výřez 1030–1450 × 250–890 z obrázku 2000 × 1125. */
+.pulka > .popredi {
+  width: calc(var(--w) * 0.21);
+  left: calc(var(--w) * 0.015);
+  top: calc(50% - var(--w) * 0.15625);
+  translate: none;
 }
 .varianty {
   display: grid;
