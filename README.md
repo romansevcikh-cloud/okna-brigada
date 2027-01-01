@@ -16,7 +16,7 @@ Jedna stránka s kalkulačkou ceny a poptávkovým formulářem. Běží jako Cl
 | `npm install` | stáhne nástroje (jednou) |
 | `npm run dev` | spustí web na počítači |
 | `npm test` | zkontroluje doplňování údajů a formulář |
-| `npm run nahled` | složí web do jednoho souboru `dist-nahled.html` na ukázku |
+| `npm run nahled` | uloží do složky `nahled` stránky, které jdou otevřít bez serveru |
 | `npm run deploy` | nasadí web na Cloudflare |
 
 ## Kde co je
