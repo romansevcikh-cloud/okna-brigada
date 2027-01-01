@@ -6,15 +6,16 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { dopln } from '../src/dopln.js';
 import { fixHtml } from '../src/typografie.mjs';
-import worker, { zkontroluj } from '../src/worker.js';
+import { zkontroluj } from '../src/poptavka.js';
+import worker from '../src/worker.js';
 
 const udaje = JSON.parse(readFileSync(new URL('../udaje.json', import.meta.url)));
 const html = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
 const plne = { ...udaje, domena: 'okna.cz', jmeno: 'A', telefon: '777 123 456', email: 'a@b.cz', ico: '1', sidlo: 'C', odezva: 'do zítřka' };
-const poptavka = (pole, hlavicky = { Origin: 'https://web.cz' }) => {
+const poptavka = (pole, hlavicky = {}) => {
   const body = new FormData();
   for (const [k, v] of Object.entries({ jmeno: 'Jana', telefon: '+420 777 123 456', ulice: 'Vrážská 1', ...pole })) body.set(k, v);
-  return new Request('https://web.cz/api/poptavka', { method: 'POST', body, headers: hlavicky });
+  return new Request('https://web.cz/api/poptavka', { method: 'POST', body, headers: { Origin: 'https://web.cz', 'Content-Length': '900', ...hlavicky } });
 };
 const env = (success = true) => ({ LIMIT: { limit: async () => ({ success }) }, EMAIL_KOMU: 'ja@web.cz', RESEND_API_KEY: 'x' });
 
@@ -72,7 +73,31 @@ test('poptávka: odešle e-mail, robota a cizí web ne, chybu přizná', async (
   assert.equal((await worker.fetch(poptavka({}, { Origin: 'https://jiny.cz' }), env())).status, 403);
   assert.equal((await worker.fetch(poptavka({}), env(false))).status, 429);
   assert.equal(posta.mock.callCount(), 1);
-  posta.mock.mockImplementation(async () => new Response('', { status: 401 }));
+  assert.equal((await worker.fetch(poptavka({}, { 'Content-Length': '50000' }), env())).status, 413);
+  assert.equal(posta.mock.callCount(), 1);
+
   t.mock.method(console, 'error', () => {});
+  posta.mock.mockImplementation(async () => new Response('', { status: 401 }));
   assert.equal((await worker.fetch(poptavka({}), env())).status, 502);
+  assert.equal(posta.mock.callCount(), 2, 'špatný klíč se znovu nezkouší');
+});
+
+test('poptávka: výpadek Resendu zkusí jednou znovu se stejným klíčem', async (t) => {
+  const posta = t.mock.method(globalThis, 'fetch', async () => new Response('{}'));
+  posta.mock.mockImplementationOnce(async () => new Response('', { status: 503 }));
+  assert.equal((await worker.fetch(poptavka({}), env())).status, 200);
+  const klice = posta.mock.calls.map((c) => c.arguments[1].headers['Idempotency-Key']);
+  assert.equal(klice.length, 2);
+  assert.equal(klice[0], klice[1]);
+});
+
+test('poptávka bez JavaScriptu: prohlížeč dostane stránku, ne JSON', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('{}'));
+  const html = { Accept: 'text/html,application/xhtml+xml' };
+  const ok = await worker.fetch(poptavka({}, html), env());
+  assert.equal(ok.status, 303);
+  assert.equal(ok.headers.get('Location'), '/odeslano');
+  const chyba = await worker.fetch(poptavka({ telefon: '1' }, html), env());
+  assert.equal(chyba.status, 400);
+  assert.match(await chyba.text(), /9 číslic/);
 });

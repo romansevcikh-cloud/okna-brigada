@@ -1,4 +1,6 @@
-// Kalkulačka: z počtu oken spočítá orientační cenu a předá ji do poptávky.
+// Kalkulačka: z počtu oken spočítá orientační cenu a předá ji do poptávky. Dům vedle kreslí dum.js.
+import { ukazDum } from './dum.js';
+
 const $ = (id) => document.getElementById(id);
 const kalkulacka = $('kalkulacka');
 const sluzba = $('sluzba');
@@ -13,7 +15,7 @@ const pocet = (pole) => Math.min(99, Math.max(0, Math.floor(pole.valueAsNumber |
 function spocitej() {
   const strany = kalkulacka.querySelector('[name=strany]:checked');
   const okna = [...kalkulacka.querySelectorAll('li')]
-    .map((li) => ({ ks: pocet(li.querySelector('input')), plocha: Number(li.dataset.plocha), nazev: li.dataset.nazev }))
+    .map((li) => ({ ks: pocet(li.querySelector('input')), plocha: Number(li.dataset.plocha), nazev: li.dataset.nazev, druh: li.dataset.druh }))
     .filter((o) => o.ks);
   const plocha = okna.reduce((soucet, o) => soucet + o.ks * o.plocha, 0);
   const cena = Math.round((plocha * strany.dataset.sazba) / 50) * 50;
@@ -29,6 +31,8 @@ function ukaz() {
   if (!plocha) $('vypocet').textContent = 'Stačí přibližný počet.';
   else if (cena < minimum) $('vypocet').textContent = `Vychází ${m2}, nejmenší zakázka je ${kc(minimum)}.`;
   else $('vypocet').textContent = `${m2} krát ${strany.dataset.sazba} Kč, zaokrouhleno`;
+
+  ukazDum(okna);
 
   const poslat = potvrzeno && plocha && sluzba.value !== 'Terasa';
   const odhad = `${strany.value}: ${okna.map((o) => `${o.ks}× ${o.nazev}`).join(', ')}, ${castka}`;

@@ -3,3 +3,5 @@ dist/
 .wrangler/
 .dev.vars
 nahled/
+3d/r/
+3d/__pycache__/

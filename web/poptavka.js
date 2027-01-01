@@ -4,12 +4,14 @@ const tlacitko = form.querySelector('button');
 const hotovo = document.getElementById('hotovo');
 const chyba = document.getElementById('chyba');
 
+form.noValidate = true; // chyby vypisuje stránka sama, bez skriptu je hlídá prohlížeč
+
 const oznac = (pole) => pole.setAttribute('aria-invalid', String(!pole.validity.valid));
 
 // Vrátí text chyby, nebo prázdný text, když poptávka odešla.
 async function odesli() {
   try {
-    const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+    const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
     const telo = await res.json();
     return telo.ok ? '' : telo.chyba;
   } catch {
