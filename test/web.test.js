@@ -1,11 +1,16 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { dopln } from '../src/dopln.js';
+import { fixHtml } from '../src/typografie.mjs';
 import worker, { zkontroluj } from '../src/worker.js';
 
 const udaje = JSON.parse(readFileSync(new URL('../udaje.json', import.meta.url)));
 const html = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8');
+const plne = { ...udaje, domena: 'okna.cz', jmeno: 'A', telefon: '777 123 456', email: 'a@b.cz', ico: '1', sidlo: 'C', odezva: 'do zítřka' };
 const poptavka = (pole, hlavicky = { Origin: 'https://web.cz' }) => {
   const body = new FormData();
   for (const [k, v] of Object.entries({ jmeno: 'Jana', telefon: '+420 777 123 456', ulice: 'Vrážská 1', ...pole })) body.set(k, v);
@@ -17,13 +22,36 @@ test('doplnění údajů: chybějící se vyznačí a web se neindexuje, úplné
   const nehotovy = dopln(html, { ...udaje, telefon: '' });
   assert.match(nehotovy, /content="noindex"/);
   assert.match(nehotovy, /<mark class="chybi">\[telefon\]/);
-  const plne = { ...udaje, domena: 'okna.cz', jmeno: 'A', telefon: '777 123 456', email: 'a@b.cz', ico: '1', sidlo: 'C' };
   const hotovy = dopln(html, plne);
   assert.match(hotovy, /content="index, follow"/);
   assert.match(hotovy, /tel:777123456/);
   assert.doesNotMatch(hotovy, /\{\{/);
   const ld = JSON.parse(hotovy.match(/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld.hasOfferCatalog.itemListElement[0].priceSpecification.price, udaje.cenaObe);
+});
+
+test('kalkulačka umí nastavit službu ve formuláři i po úpravě typografie', () => {
+  const hotovy = fixHtml(dopln(html, plne));
+  const moznosti = [...hotovy.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  const strany = [...hotovy.matchAll(/name="strany" value="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(strany.length, 2);
+  for (const s of strany) assert.ok(moznosti.includes(s), s);
+});
+
+test('ostré sestavení odmítne chybějící cenu i fotku', () => {
+  const kopie = mkdtempSync(join(tmpdir(), 'okna-'));
+  for (const f of ['web', 'src', 'build.mjs', 'package.json']) cpSync(f, join(kopie, f), { recursive: true });
+  symlinkSync(resolve('node_modules'), join(kopie, 'node_modules'));
+  const stranka = join(kopie, 'web/index.html');
+  const sestav = (u) => {
+    writeFileSync(join(kopie, 'udaje.json'), JSON.stringify(u));
+    return execFileSync('node', ['build.mjs', '--ostra'], { cwd: kopie, stdio: 'pipe' });
+  };
+  writeFileSync(stranka, html.replace('<mark class="chybi">[fotka]</mark>', ''));
+  sestav(plne);
+  assert.throws(() => sestav({ ...plne, cenaVenku: '' }));
+  writeFileSync(stranka, html.includes('[fotka]') ? html : `${html}[fotka]`);
+  assert.throws(() => sestav(plne));
 });
 
 test('kontrola formuláře', () => {

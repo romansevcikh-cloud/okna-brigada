@@ -2,11 +2,11 @@
 // Mezeru za nimi nahradí pevnou mezerou – jen v textu (ne ve skriptech, stylech a atributech).
 // Převzato z webu Primajoga (src/lib/typografie.mjs).
 const NBSP_RE = /(^|[\s(„>])([ksvzouaiKSVZOUAI])[ \t\n\r]+(?=\S)/g;
-// Číslo se nesmí oddělit od slova, které za ním následuje („3 večery“, „21 cviků“),
-// a pomlčka nesmí začínat řádek („seminář – 3 večery“).
+// Číslo se nesmí oddělit od slova, které za ním následuje („10 oken“),
+// a pomlčka nesmí začínat řádek.
 const CISLO_RE = /(\d)[ \t\n\r]+(?=\p{L})/gu;
 const POMLCKA_RE = /(\S)[ \t\n\r]+–(?=[ \t\n\r])/g;
-// Tisíce („3 100 Kč“) a rozsahy („11:00–17:00“) se nesmí rozdělit na dva řádky.
+// Tisíce („1 500 Kč“) a rozsahy („8:00–20:00“) se nesmí rozdělit na dva řádky.
 const TISICE_RE = /(\d) (?=\d{3}(?!\d))/g;
 const ROZSAH_RE = /(\d)–(?=\d)/g;
 const NBSP = '\u00a0';

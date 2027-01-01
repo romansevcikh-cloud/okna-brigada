@@ -6,11 +6,25 @@ const ctx = platno.getContext('2d', { willReadFrequently: true });
 const UHEL = -0.6; // sklon stěrky, aby brala vodorovný i svislý tah
 let sirka, vyska, delka, minule;
 
-function napen() {
-  sirka = platno.width = sklo.clientWidth;
-  vyska = platno.height = sklo.clientHeight;
-  delka = Math.min(sirka, vyska) * 0.42;
+// Plátno má velikost okna krát hustota displeje, kreslí se ale v bodech stránky.
+function nastavRozmery() {
+  sirka = sklo.clientWidth;
+  vyska = sklo.clientHeight;
+  const hustota = Math.min(devicePixelRatio, 2);
+  platno.width = sirka * hustota;
+  platno.height = vyska * hustota;
+  ctx.scale(hustota, hustota);
+  delka = Math.min(sirka, vyska) * 0.48;
   sterka.style.width = `${(delka * 220) / 200}px`;
+}
+
+function pripravStirani() {
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = ctx.strokeStyle = '#000';
+  ctx.lineWidth = 8;
+}
+
+function napen() {
   let s = 7;
   const nahoda = () => (s = (s * 16807) % 2147483647) / 2147483647; // pokaždé stejná pěna
   ctx.fillStyle = 'rgba(196, 208, 203, .8)';
@@ -46,15 +60,12 @@ function napen() {
     ctx.lineWidth = 1;
     ctx.stroke();
   }
-  ctx.globalCompositeOperation = 'destination-out';
-  ctx.fillStyle = ctx.strokeStyle = '#000';
-  ctx.lineWidth = 8;
 }
 
-function posun(x, y, stirat = true) {
+function posun(x, y) {
   const dx = (Math.cos(UHEL) * delka) / 2;
   const dy = (Math.sin(UHEL) * delka) / 2;
-  if (stirat && minule) {
+  if (minule) {
     ctx.beginPath();
     ctx.moveTo(minule.x - dx, minule.y - dy);
     ctx.lineTo(minule.x + dx, minule.y + dy);
@@ -70,7 +81,7 @@ function posun(x, y, stirat = true) {
 }
 
 // První tah udělá stěrka sama: shora doleva dolů a zpátky, asi půlka skla zůstane na návštěvníka.
-const TRASA = [[-0.1, 0.2], [1.02, 0.2], [0.75, 0.5], [0.36, 0.56]];
+const TRASA = [[-0.1, 0.2], [1.02, 0.2], [0.78, 0.56], [0.36, 0.66]];
 function naTrase(t) {
   const useky = TRASA.length - 1;
   const i = Math.min(useky - 1, Math.floor(t * useky));
@@ -81,9 +92,8 @@ function naTrase(t) {
 
 let prevzato = false;
 function predved() {
-  minule = null;
   const klid = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (klid || prevzato) {
+  if (klid) {
     for (let t = 0; t <= 1; t += 0.01) posun(...naTrase(t));
     return;
   }
@@ -98,7 +108,7 @@ function predved() {
 }
 
 function zbyva() {
-  const d = ctx.getImageData(0, 0, sirka, vyska).data;
+  const d = ctx.getImageData(0, 0, platno.width, platno.height).data;
   let spina = 0;
   let bodu = 0;
   for (let i = 3; i < d.length; i += 4 * 97) {
@@ -121,12 +131,22 @@ sklo.addEventListener('pointerleave', () => {
   if (zbyva() < 0.06) document.getElementById('napoveda').textContent = 'Čisto. Teď ta vaše.';
 });
 
-napen();
-sterka.removeAttribute('hidden');
-predved();
+// Při změně velikosti se umytá místa jen přenesou do nových rozměrů.
 new ResizeObserver(() => {
   if (sklo.clientWidth === sirka && sklo.clientHeight === vyska) return;
-  napen();
-  prevzato = true;
-  predved();
+  const kopie = document.createElement('canvas');
+  kopie.width = platno.width;
+  kopie.height = platno.height;
+  kopie.getContext('2d').drawImage(platno, 0, 0);
+  nastavRozmery();
+  ctx.drawImage(kopie, 0, 0, sirka, vyska);
+  pripravStirani();
+  minule = null;
 }).observe(sklo);
+
+nastavRozmery();
+napen();
+pripravStirani();
+sterka.removeAttribute('hidden');
+document.getElementById('napoveda').textContent = 'Zkuste to, sklo se dá umýt';
+predved();

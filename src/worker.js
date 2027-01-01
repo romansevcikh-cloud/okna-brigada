@@ -1,4 +1,4 @@
-// Statické soubory z dist/ obsluhuje Cloudflare sám, sem dojde jen POST /api/poptavka.
+// Přijímá poptávky z formuláře na /api/poptavka, všechno ostatní jsou statické soubory z dist/.
 const POLE = { jmeno: 80, telefon: 30, ulice: 120, sluzba: 60, odhad: 200, poznamka: 1000 };
 
 export function zkontroluj(form) {
@@ -27,7 +27,7 @@ export default {
     const form = await req.formData().catch(() => null);
     if (!form) return odpoved(400, { chyba: 'Formulář se nepodařilo přečíst.' });
     // Skryté pole vyplní jen robot; dostane „ok“, aby to nezkoušel znovu.
-    // shortcut: past + limit na IP stačí na malý web, při spamu přidat Cloudflare Turnstile jako na Primajoze
+    // Past a limit na IP adresu na malý web stačí. Kdyby chodil spam, přidat Cloudflare Turnstile jako na Primajoze
     if (form.get('web')) return odpoved(200, { ok: true });
 
     const { data, chyba } = zkontroluj(form);

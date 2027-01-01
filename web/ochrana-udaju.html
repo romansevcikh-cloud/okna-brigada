@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ochrana osobních údajů | Mytí oken Černošice</title>
+<title>Ochrana osobních údajů | {{=nazev}}</title>
 <meta name="description" content="Jaké údaje z poptávkového formuláře používám, proč, jak dlouho a komu je předávám.">
 <meta name="robots" content="{{=robots}}">
 <link rel="canonical" href="{{=web}}/ochrana-udaju">
@@ -11,12 +11,12 @@
 <link rel="stylesheet" href="styl.css">
 </head>
 <body>
-<header class="hlavicka"><a class="logo" href="/">Mytí oken Černošice</a><a class="tlacitko maly" href="/#cena">Spočítat cenu</a></header>
+<header class="hlavicka"><a class="logo" href="/">{{nazev}}</a><a class="tlacitko maly" href="/#cena">Spočítat cenu</a></header>
 <main class="text">
   <h1>Ochrana osobních údajů</h1>
   <p>Vaše údaje spravuje {{jmeno}}, IČO {{ico}}, {{sidlo}}. Napsat mi můžete na {{email}}.</p>
   <h2>Co o vás mám a proč</h2>
-  <p>Z formuláře dostanu jméno, telefon, ulici, odhad z kalkulačky a vaši poznámku. Potřebuju je, k domluvě zakázky po telefonu. Právním důvodem je jednání o smlouvě na vaši žádost.</p>
+  <p>Z formuláře dostanu jméno, telefon, ulici, vybranou službu, odhad z kalkulačky a vaši poznámku. Potřebuju je k domluvě zakázky po telefonu. Právním důvodem je jednání o smlouvě na vaši žádost. Web krátce pracuje i s IP adresou, aby poznal hromadné odesílání, a neukládá ji.</p>
   <h2>Jak dlouho je mám</h2>
   <p>Když se nedomluvíme, smažu je do 6 měsíců. U hotových zakázek si nechám doklady tak dlouho, jak to ukládají daňové předpisy.</p>
   <h2>Kdo se k nim dostane</h2>
@@ -26,5 +26,10 @@
   <h2>Vaše práva</h2>
   <p>Můžete chtít kopii svých údajů, jejich opravu nebo smazání, omezení zpracování, přenesení údajů a můžete vznést námitku. Stačí napsat. Stížnost můžete podat u <a href="https://uoou.gov.cz">Úřadu pro ochranu osobních údajů</a>.</p>
 </main>
+<footer class="paticka">
+  <p>{{nazev}}<br>{{jmeno}}, IČO {{ico}}, {{sidlo}}</p>
+  <p><a href="tel:{{=telefonOdkaz}}">{{telefon}}</a><br><a href="mailto:{{=email}}">{{email}}</a></p>
+  <p>Spor, který spolu nevyřešíme, řeší mimosoudně <a href="https://eportal.coi.gov.cz/">Česká obchodní inspekce</a>.<br><a href="ochrana-udaju">Ochrana osobních údajů</a></p>
+</footer>
 </body>
 </html>

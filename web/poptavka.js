@@ -1,24 +1,49 @@
-// Poptávka: odešle formulář na /api/poptavka a ukáže výsledek.
-document.getElementById('poptavka').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const form = e.target;
-  const tlacitko = form.querySelector('button');
-  const stav = document.getElementById('stav');
-  tlacitko.disabled = true;
-  stav.className = 'stav siroke';
-  stav.textContent = 'Odesílám…';
-  let chyba = 'Poptávku se nepodařilo odeslat.';
+// Poptávka: zkontroluje formulář, odešle ho na /api/poptavka a ukáže výsledek.
+const form = document.getElementById('poptavka');
+const tlacitko = form.querySelector('button');
+const hotovo = document.getElementById('hotovo');
+const chyba = document.getElementById('chyba');
+
+const oznac = (pole) => pole.setAttribute('aria-invalid', String(!pole.validity.valid));
+
+// Vrátí text chyby, nebo prázdný text, když poptávka odešla.
+async function odesli() {
   try {
     const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
     const telo = await res.json();
-    chyba = telo.ok ? '' : telo.chyba;
-  } catch {}
-  tlacitko.disabled = false;
-  if (chyba) {
-    stav.classList.add('chyba');
-    stav.textContent = `${chyba} Můžete to zkusit znovu, nebo mi zavolejte. Co jste vyplnili, zůstalo ve formuláři.`;
+    return telo.ok ? '' : telo.chyba;
+  } catch {
+    return 'Poptávku se nepodařilo odeslat.';
+  }
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const povinna = [...form.querySelectorAll('[required]')];
+  povinna.forEach(oznac);
+  const spatne = povinna.find((pole) => !pole.validity.valid);
+  if (spatne) {
+    spatne.focus();
     return;
   }
-  form.reset();
-  stav.textContent = 'Mám to, děkuju. Zavolám vám a domluvíme den.';
+
+  hotovo.hidden = chyba.hidden = true;
+  tlacitko.disabled = true;
+  tlacitko.textContent = 'Odesílám…';
+  const text = await odesli();
+  tlacitko.disabled = false;
+  tlacitko.textContent = 'Domluvit změření';
+
+  if (text) {
+    document.getElementById('chyba-text').textContent = text;
+    chyba.hidden = false;
+  } else {
+    form.reset();
+    hotovo.hidden = false;
+  }
+});
+
+// Označená chyba zmizí, jakmile ji člověk opraví.
+form.addEventListener('input', (e) => {
+  if (e.target.getAttribute('aria-invalid') === 'true') oznac(e.target);
 });
