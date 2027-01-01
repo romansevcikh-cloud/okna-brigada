@@ -15,7 +15,12 @@ const pocet = (pole) => Math.min(99, Math.max(0, Math.floor(pole.valueAsNumber |
 function spocitej() {
   const strany = kalkulacka.querySelector('[name=strany]:checked');
   const okna = [...kalkulacka.querySelectorAll('li')]
-    .map((li) => ({ ks: pocet(li.querySelector('input')), plocha: Number(li.dataset.plocha), nazev: li.dataset.nazev, druh: li.dataset.druh }))
+    .map((li) => ({
+      ks: pocet(li.querySelector('input')),
+      plocha: Number(li.dataset.plocha),
+      nazev: li.dataset.nazev,
+      druh: li.dataset.druh,
+    }))
     .filter((o) => o.ks);
   const plocha = okna.reduce((soucet, o) => soucet + o.ks * o.plocha, 0);
   const cena = Math.round((plocha * strany.dataset.sazba) / 50) * 50;
@@ -26,7 +31,8 @@ function ukaz() {
   const { strany, okna, plocha, cena } = spocitej();
   const castka = `asi ${kc(Math.max(cena, minimum))}`;
   const m2 = `${plocha.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} m²`;
-  $('castka').textContent = plocha ? castka : 'Přidejte okno';
+  // Užší mezera mezi tisíci, ve velkém písmu by obyčejná číslo roztrhla.
+  $('castka').textContent = plocha ? castka.replace(/(\d)\s(?=\d)/g, '$1\u202f') : 'Přidejte okno';
   $('vypocet').classList.toggle('minimum', cena < minimum);
   if (!plocha) $('vypocet').textContent = 'Stačí přibližný počet.';
   else if (cena < minimum) $('vypocet').textContent = `Vychází ${m2}, nejmenší zakázka je ${kc(minimum)}.`;

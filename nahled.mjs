@@ -11,16 +11,25 @@ const vloz = (text) => text.replace(/(?:obrazky|pisma)\/[\w-]+\.\w+/g, data);
 // Každý obrázek je v náhledu jednou jako CSS proměnná, ať se stejný soubor neopakuje.
 function styl() {
   const soubory = new Set();
-  const css = cti('styl.css').replace(/url\((obrazky\/[\w-]+\.webp)\)/g, (_, f) => {
-    soubory.add(f);
-    return `var(--${f.replace(/\W/g, '-')})`;
-  });
+  const css = ['styl.css', 'uvod.css', 'stranka.css']
+    .map(cti)
+    .join('\n')
+    .replace(/url\(['"]?(obrazky\/[\w-]+\.webp)['"]?\)/g, (_, f) => {
+      soubory.add(f);
+      return `var(--${f.replace(/\W/g, '-')})`;
+    });
   const promenne = [...soubory].map((f) => `--${f.replace(/\W/g, '-')}: url(${data(f)});`).join('\n');
   return `:root {\n${promenne}\n}\n${vloz(css)}`;
 }
 
-// Skripty s importy se spojí do jednoho modulu.
-const skript = (f) => vloz(cti(f).replace(/^import .*'\.\/([\w-]+\.js)';$/gm, (_, g) => cti(g).replace(/^export /gm, '')));
+// Skripty s importy se spojí do jednoho modulu. Každý importovaný soubor jen jednou, i když ho chce víc skriptů.
+function skript(f, hotove = new Set()) {
+  if (hotove.has(f)) return '';
+  hotove.add(f);
+  return vloz(
+    cti(f).replace(/^import .*'\.\/([\w-]+\.js)';$/gm, (_, g) => skript(g, hotove).replace(/^export /gm, '')),
+  );
+}
 
 mkdirSync('nahled', { recursive: true });
 for (const stranka of ['index.html', 'ochrana-udaju.html']) {
@@ -29,7 +38,8 @@ for (const stranka of ['index.html', 'ochrana-udaju.html']) {
       .replace(/<link rel="(preload|icon)"[^>]*>\n/g, '')
       .replace('</head>', '<script>window.fetch = async () => Response.json({ ok: true });</script>\n</head>'),
   )
-    .replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${styl()}</style>`)
+    .replace(/<link rel="stylesheet" href="styl.css">/, () => `<style>${styl()}</style>`)
+    .replace(/<link rel="stylesheet"[^>]*>\n/g, '')
     .replace(/<script type="module" src="([^"]+)"><\/script>/g, (_, f) => `<script type="module">${skript(f)}</script>`)
     .replaceAll('href="ochrana-udaju"', 'href="ochrana-udaju.html"')
     .replaceAll('href="/', 'href="index.html');

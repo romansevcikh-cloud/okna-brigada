@@ -36,7 +36,7 @@ EMAIL_KOMU=tvuj@email.cz
 ## Kde co je
 
 - `udaje.json` jméno, kontakt a ceny
-- `web/` stránky, styl, obrázky a skripty: `okno.js` (umývací okno v úvodu), `kalkulacka.js` a `dum.js` (cena a dům vedle ní), `poptavka.js` (formulář), `pohyb.js` (film a stírání), `terasa.js` (posuvník)
+- `web/` stránky, obrázky, styly (`styl.css` společné věci, `uvod.css` první obrazovka, `stranka.css` zbytek) a skripty: `okno.js` (umývací okno v úvodu), `kalkulacka.js` a `dum.js` (cena a dům vedle ní), `poptavka.js` (formulář), `pohyb.js` (film a stírání), `terasa.js` (posuvník)
 - `web/_headers` bezpečnostní hlavičky a ukládání do mezipaměti
 - `src/worker.js` příjem poptávky, `src/poptavka.js` kontrola polí a text e-mailu, `src/resend.js` odeslání
 - `src/udaje.js` doplnění údajů do stránek, `src/typografie.mjs` pevné mezery

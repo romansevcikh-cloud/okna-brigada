@@ -7,13 +7,35 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styl.css">
+<link rel="stylesheet" href="/uvod.css">
 </head>
 <body>
 <header class="hlavicka"><a class="logo" href="/">{{nazev}}</a><a class="tlacitko maly" href="/#cena">Spočítat cenu</a></header>
-<main class="text">
-  <h1>Tahle stránka tu není</h1>
-  <p>Ceny, kalkulačku i formulář najdete na <a href="/">úvodní stránce</a>.</p>
-  <p>Nebo mi rovnou <a href="/#kontakt">nechte kontakt</a> či zavolejte na <a href="tel:{{=telefonOdkaz}}">{{telefon}}</a>.</p>
+<main>
+<section class="uvod">
+  <div class="scena">
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" srcset="/obrazky/uvod-sirka.webp" width="2400" height="1350">
+      <img src="/obrazky/uvod-vyska.webp" width="1200" height="2000" alt="">
+    </picture>
+    <div class="stin-stromu"></div>
+    <div class="sklo"></div>
+  </div>
+  <div class="uvod-text">
+    <h1>Tahle stránka tu není</h1>
+    <p class="perex">Ceny, kalkulačka i formulář jsou na úvodní stránce. Nebo mi zavolejte na <a href="tel:{{=telefonOdkaz}}">{{telefon}}</a>.</p>
+    <div class="akce">
+      <a class="tlacitko" href="/">Na úvodní stránku</a>
+      <a class="odkaz" href="/#kontakt">Nechat rovnou kontakt</a>
+    </div>
+  </div>
+</section>
 </main>
+<footer class="paticka">
+  <p>{{nazev}}<br>{{jmeno}}, IČO {{ico}}, {{ulice}}, {{psc}} {{obec}}</p>
+  <p><a href="tel:{{=telefonOdkaz}}">{{telefon}}</a><br><a href="mailto:{{=email}}">{{email}}</a></p>
+  <p>Spor, který spolu nevyřešíme, řeší mimosoudně <a href="https://eportal.coi.gov.cz/#/zivotni-situace/pro-spotrebitele/informace-o-mimosoudnim-reseni-spotrebitelskych-sporu-adr">Česká obchodní inspekce</a>.<br><a href="/ochrana-udaju">Ochrana osobních údajů</a></p>
+  <p>Dům, okna a terasa na obrázcích jsou počítačové modely.</p>
+</footer>
 </body>
 </html>

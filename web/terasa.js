@@ -1,7 +1,12 @@
 // Posuvník mezi špinavou a umytou terasou. Poprvé se kousek posune sám, aby bylo vidět, že to jde.
+import { azBudeVidet } from './zobrazeni.js';
+
 const porovnani = document.getElementById('porovnani');
 const posuvnik = porovnani.querySelector('input');
-const nastav = (p) => porovnani.style.setProperty('--p', `${p}%`);
+function nastav(p) {
+  porovnani.style.setProperty('--p', `${p}%`);
+  posuvnik.setAttribute('aria-valuetext', `${Math.round(p)} % terasy je umyté`);
+}
 let sahnuto = false;
 
 posuvnik.addEventListener('input', () => {
@@ -22,10 +27,5 @@ function ukazka() {
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   nastav(8);
-  const hlidac = new IntersectionObserver(([z]) => {
-    if (!z.isIntersecting) return;
-    hlidac.disconnect();
-    ukazka();
-  }, { threshold: 0.5 });
-  hlidac.observe(porovnani);
-}
+  azBudeVidet(porovnani, ukazka, 0.5);
+} else nastav(posuvnik.value);

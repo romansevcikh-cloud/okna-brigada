@@ -24,7 +24,10 @@
 <link rel="preload" href="pisma/sofia-sans-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="obrazky/uvod-sirka.webp" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="obrazky/uvod-vyska.webp" media="not (min-aspect-ratio: 1/1)">
+<link rel="preload" as="image" href="obrazky/pena.webp">
 <link rel="stylesheet" href="styl.css">
+<link rel="stylesheet" href="uvod.css">
+<link rel="stylesheet" href="stranka.css">
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "WebSite", "name": "{{=nazev}}", "url": "{{=web}}/" }
 </script>
@@ -92,7 +95,7 @@
     <p class="napoveda" id="napoveda" role="status"></p>
   </div>
   <div class="uvod-text">
-    <h1>Umyju vám okna v&nbsp;Černošicích</h1>
+    <h1>Umyju&nbsp;vám&nbsp;okna v&nbsp;Černošicích</h1>
     <p class="perex">Přijedu, změřím a řeknu cenu. Myju, až když souhlasíte. Dům s&nbsp;{{ukazkaOken}} okny vyjde asi na&nbsp;{{ukazkaCena}}&nbsp;Kč, nejmenší zakázka je {{minimum}}&nbsp;Kč.</p>
     <div class="akce">
       <a class="tlacitko" href="#cena">Spočítat cenu</a>
@@ -190,7 +193,7 @@
   </figure>
 </section>
 
-<section class="postup" id="postup" aria-labelledby="postup-h">
+<section class="postup vedlejsi" id="postup" aria-labelledby="postup-h">
   <h2 id="postup-h">Jak to probíhá</h2>
   <ol>
     <li><h3>1. Necháte kontakt</h3><p>Stačí jméno, telefon a ulice.</p></li>
@@ -216,7 +219,7 @@
     <div><dt>Běžná špína</dt><dd>{{terasa}} Kč/m²</dd></div>
     <div><dt>Mech a staré nánosy</dt><dd>{{terasaMech}} Kč/m²</dd></div>
     <div><dt>Jen terasa, bez oken</dt><dd>nejméně {{terasaMinimum}} Kč</dd></div>
-    <div><dt>Spolu s okny</dt><dd>bez minima za terasu</dd></div>
+    <div><dt>Spolu s okny</dt><dd>bez minima</dd></div>
   </dl>
 </section>
 
@@ -254,7 +257,7 @@
   </div>
 </section>
 
-<section class="otazky" id="otazky" aria-labelledby="otazky-h">
+<section class="otazky vedlejsi" id="otazky" aria-labelledby="otazky-h">
   <h2 id="otazky-h">Otázky a odpovědi</h2>
     <details><summary>Musím být doma?</summary><p>Když myju z obou stran, ano. U mytí jen zvenku doma být nemusíte, stačí, když se dostanu k oknům a k vodě. Okna změřím, cenu vám zavolám a začnu, až souhlasíte. Hotová okna vám pošlu na fotkách a zaplatíte převodem nebo QR kódem.</p></details>
     <details><summary>Jak dlouho to trvá?</summary><p>Dům s {{ukazkaOken}} okny z obou stran asi tři hodiny i s měřením. Přesněji vám to řeknu na místě.</p></details>

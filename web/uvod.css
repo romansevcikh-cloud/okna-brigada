@@ -1,0 +1,241 @@
+/* Úvod: zeď domu s oknem, které se dá umýt stěrkou. Používají ho i stránky po odeslání a 404. */
+.uvod {
+  --vyska: min(100svh, 66vw);
+  position: relative;
+  overflow: hidden;
+  background: var(--stena);
+  container-type: inline-size;
+}
+main > .uvod {
+  margin-top: -4.2rem;
+  padding-block: 0;
+  display: grid;
+  align-items: center;
+  min-height: max(30rem, var(--vyska));
+} /* 4.2rem je výška hlavičky */
+/* Poloha skla v obrázku (--sx, --sy, --sw, --sh) je vypsaná ze 3D scény, viz SKLO v 3d/uvod.py. */
+.scena {
+  --sx: 55.31%;
+  --sy: 25.97%;
+  --sw: 37.66%;
+  --sh: 50.23%;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  width: max(100cqw, var(--vyska) * 16 / 9, 30rem * 16 / 9);
+  aspect-ratio: 16 / 9;
+}
+.scena picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Stín koruny stromu se na zdi čtyřikrát pomalu zhoupne a zastaví. */
+.stin-stromu {
+  position: absolute;
+  inset: -2%;
+  background: url(obrazky/stin-sirka.webp) 50% / 100% 100%;
+  transform-origin: 0 100%;
+  animation: vitr 7s ease-in-out 4 alternate;
+}
+@keyframes vitr {
+  to {
+    transform: rotate(0.8deg) translate(0.5%, 0.3%);
+  }
+}
+.sklo {
+  --kridla: linear-gradient(90deg, #000 46.76%, transparent 0 53.24%, #000 0);
+  position: absolute;
+  left: var(--sx);
+  top: var(--sy);
+  width: var(--sw);
+  height: var(--sh);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Pěna je na skle od prvního vykreslení, plátno ji pak převezme. */
+.sklo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(obrazky/pena.webp) 0 0 / cover;
+  -webkit-mask-image: var(--kridla);
+  mask-image: var(--kridla);
+}
+.sklo.kresli::before,
+.sklo.umyte::before {
+  display: none;
+}
+.sklo.kresli:not(.cisto) {
+  cursor: none;
+}
+.sklo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s;
+}
+.sterka {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 9.7%;
+  filter: drop-shadow(0 14px 12px rgb(10 24 26 / 0.32));
+  transition:
+    opacity 0.4s,
+    scale 0.2s var(--dojezd),
+    filter 0.2s;
+}
+.sterka.zvednuta {
+  scale: 1.06;
+  filter: drop-shadow(0 26px 20px rgb(10 24 26 / 0.26));
+}
+.sterka.prebira {
+  transition: transform 0.14s ease-out;
+}
+.cisto canvas,
+.cisto .sterka {
+  opacity: 0;
+}
+/* Po umytí přejede po obou sklech jeden odlesk. */
+.sklo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+      112deg,
+      transparent 42%,
+      rgb(255 255 255 / 0.6) 49%,
+      rgb(255 255 255 / 0.18) 53%,
+      transparent 58%
+    )
+    100% 0 / 300% 100% no-repeat;
+  -webkit-mask-image: var(--kridla);
+  mask-image: var(--kridla);
+}
+.sklo.cisto::after {
+  animation: odlesk 0.95s 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes odlesk {
+  from {
+    opacity: 1;
+    background-position: 100% 0;
+  }
+  to {
+    opacity: 1;
+    background-position: 0 0;
+  }
+}
+.napoveda {
+  position: absolute;
+  left: var(--sx);
+  width: var(--sw);
+  top: calc(var(--sy) + var(--sh) + 7%);
+  text-align: right;
+  font-size: 1rem;
+  color: #33413f;
+}
+.uvod-text {
+  position: relative;
+  padding: 5rem 0 2rem;
+  pointer-events: none;
+}
+.uvod-text > * {
+  max-width: min(42cqw, 36rem);
+  pointer-events: auto;
+}
+h1 {
+  font-size: clamp(2.6rem, 11.4cqw, 4rem);
+  font-weight: 690;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.perex {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.4;
+  margin: 1.3rem 0 1.7rem;
+  color: #2b3937;
+}
+.akce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.7rem;
+}
+.odkaz {
+  padding: 0.6rem 0;
+  color: #064a41;
+}
+@media (min-width: 60.01rem) {
+  .jen-mobil {
+    display: none;
+  }
+}
+@media (max-width: 60rem) {
+  .jen-sirka {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  h1 {
+    font-size: clamp(2.7rem, 6.2cqw, 6rem);
+  }
+}
+@media not (min-aspect-ratio: 1/1) {
+  /* Obrázek na výšku je široký jako displej, sklo začíná v polovině. Nad ním musí zbýt 28rem na text. */
+  main > .uvod {
+    align-items: start;
+    min-height: max(100svh, 87vw + 28rem);
+  }
+  .scena {
+    --sx: 13.71%;
+    --sy: 50.75%;
+    --sw: 72.58%;
+    --sh: 32.64%;
+    top: auto;
+    bottom: 0;
+    translate: none;
+    width: 100%;
+    aspect-ratio: 3 / 5;
+  }
+  .stin-stromu {
+    background-image: url(obrazky/stin-vyska.webp);
+  }
+  .scena picture img {
+    -webkit-mask-image: linear-gradient(transparent, #000 15%);
+    mask-image: linear-gradient(transparent, #000 15%);
+  }
+  .uvod-text > * {
+    max-width: 36rem;
+  }
+  .napoveda {
+    top: calc(var(--sy) + var(--sh) + 5.6%);
+  }
+}
+/* Bez skriptu a při omezeném pohybu je levé křídlo umyté a pravé zapěněné. */
+@media (scripting: none) {
+  .sklo::before {
+    clip-path: inset(0 0 0 50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sklo::before {
+    clip-path: inset(0 0 0 50%);
+  }
+  .stin-stromu,
+  .sklo.cisto::after {
+    animation: none;
+  }
+  .sterka,
+  .sklo canvas {
+    transition: none;
+  }
+}

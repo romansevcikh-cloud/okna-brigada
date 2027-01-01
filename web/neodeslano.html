@@ -5,15 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poptávka neodešla | {{=nazev}}</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styl.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styl.css">
+<link rel="stylesheet" href="/uvod.css">
 </head>
 <body>
 <header class="hlavicka"><a class="logo" href="/">{{nazev}}</a></header>
-<main class="text">
-  <h1>Poptávka neodešla</h1>
-  <p>Zavolejte mi prosím na <a href="tel:{{=telefonOdkaz}}">{{telefon}}</a>, domluvíme se rovnou.</p>
-  <p>Nebo se vraťte tlačítkem zpět, zkontrolujte telefonní číslo a zkuste to znovu. Údaje by ve formuláři měly zůstat.</p>
+<main>
+<section class="uvod">
+  <div class="scena">
+    <picture>
+      <source media="(min-aspect-ratio: 1/1)" srcset="/obrazky/uvod-sirka.webp" width="2400" height="1350">
+      <img src="/obrazky/uvod-vyska.webp" width="1200" height="2000" alt="">
+    </picture>
+    <div class="stin-stromu"></div>
+    <div class="sklo"></div>
+  </div>
+  <div class="uvod-text">
+    <h1>Poptávka neodešla</h1>
+    <p class="perex">Zavolejte mi prosím na <a href="tel:{{=telefonOdkaz}}">{{telefon}}</a>, domluvíme se rovnou. Nebo zkontrolujte telefonní číslo a pošlete poptávku znovu.</p>
+    <div class="akce"><a class="tlacitko" href="/#kontakt">Zkusit znovu</a></div>
+  </div>
+</section>
 </main>
+<footer class="paticka">
+  <p>{{nazev}}<br>{{jmeno}}, IČO {{ico}}, {{ulice}}, {{psc}} {{obec}}</p>
+  <p><a href="tel:{{=telefonOdkaz}}">{{telefon}}</a><br><a href="mailto:{{=email}}">{{email}}</a></p>
+  <p>Spor, který spolu nevyřešíme, řeší mimosoudně <a href="https://eportal.coi.gov.cz/#/zivotni-situace/pro-spotrebitele/informace-o-mimosoudnim-reseni-spotrebitelskych-sporu-adr">Česká obchodní inspekce</a>.<br><a href="/ochrana-udaju">Ochrana osobních údajů</a></p>
+  <p>Dům, okna a terasa na obrázcích jsou počítačové modely.</p>
+</footer>
 </body>
 </html>
