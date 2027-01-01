@@ -30,12 +30,13 @@ function ukaz() {
   $('vypocet').classList.toggle('minimum', cena < minimum);
   if (!plocha) $('vypocet').textContent = 'Stačí přibližný počet.';
   else if (cena < minimum) $('vypocet').textContent = `Vychází ${m2}, nejmenší zakázka je ${kc(minimum)}.`;
-  else $('vypocet').textContent = `${m2} krát ${strany.dataset.sazba} Kč, zaokrouhleno`;
+  else $('vypocet').textContent = `${m2} krát ${strany.dataset.sazba} Kč, bez sítí a žaluzií`;
 
   ukazDum(okna);
 
   const poslat = potvrzeno && plocha && sluzba.value !== 'Terasa';
-  const odhad = `${strany.value}: ${okna.map((o) => `${o.ks}× ${o.nazev}`).join(', ')}, ${castka}`;
+  const terasa = sluzba.value === 'Okna i terasa' ? ', terasa podle změření' : '';
+  const odhad = `${strany.value}: ${okna.map((o) => `${o.ks}× ${o.nazev}`).join(', ')}, ${castka}${terasa}`;
   $('odhad').hidden = !poslat;
   $('odhad').textContent = odhad;
   $('odhad-pole').value = poslat ? odhad : '';
@@ -66,10 +67,6 @@ $('domluvit').addEventListener('click', potvrd);
 sluzba.addEventListener('change', () => {
   const volba = [...kalkulacka.elements.strany].find((r) => r.value === sluzba.value);
   if (volba) volba.checked = true;
-  ukaz();
-});
-$('poptavka').addEventListener('reset', () => {
-  potvrzeno = false;
   ukaz();
 });
 

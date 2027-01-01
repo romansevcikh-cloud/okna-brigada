@@ -1,5 +1,58 @@
 # Kritika webu, 1. 1. 2027
 
+Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísnější kritiky. Každý ho vrací, dokud neřekne „hotovo na 100 %“. Údaje, které může dodat jen majitel, se nepočítají.
+
+| Kritik | 1. kolo |
+| --- | --- |
+| Backend | 70 |
+| SEO a prodej | 86 |
+
+## Backend, 1. kolo, 22 výtek
+
+1. Formulář bez JavaScriptu končil chybou 405 a poptávka se ztratila. Opraveno (`run_worker_first`), hlídá to test ve skutečném wrangleru.
+2. Ostré sestavení nepoznalo chybějící obrázky a film. Opraveno, každý odkazovaný soubor se kontroluje.
+3. Past na roboty mohla zahodit skutečnou poptávku. Opraveno, e-mail přijde s označením.
+4. Testy chytily jen 2 z 25 schválně vložených chyb. Přepsané, teď jich je 17.
+5. Prošlo neúplné telefonní číslo. Opraveno na stránce i na serveru.
+6. Zavření stránky mohlo odesílání přerušit. Opraveno (`waitUntil`).
+7. Útočník může vyčerpat denní počet e-mailů. Vědomě ponecháno a popsáno v README, v logu je důvod.
+8. Návod ke spuštění nestačil neprogramátorovi. Přepsaný.
+9. Chyba bez JavaScriptu byla holý text. Opraveno, stránka `/neodeslano` s telefonem.
+10. Limit velikosti šel obejít. Opraveno.
+11. Dlouhá poznámka s řádky se uřízla. Opraveno.
+12. Pomalý Resend mohl vést ke dvěma e-mailům. Opraveno, klíč vzniká z obsahu poptávky.
+13. Druhý pokus šel hned. Opraveno, čeká vteřinu.
+14. Porucha počítadla shodila poptávku. Opraveno.
+15. Limit počítal i neplatné pokusy. Opraveno, zvednutý na 10 za minutu.
+16. Prošly nesmyslné údaje a ceny. Opraveno.
+17. Uvozovka v údajích by rozbila stránku. Opraveno, sestavení ji odmítne.
+18. Zranitelná závislost `ws` při vývoji. Opraveno.
+19. Ochrana údajů neříkala všechno. Doplněno.
+20. Obrázky se pamatovaly celý den. Zkráceno na hodinu.
+21. Chyběla hlavička `Allow`. Doplněno.
+22. Chybělo `$schema`. Doplněno.
+
+## SEO a prodej, 1. kolo, 19 výtek
+
+1. Na mobilu nedržela cena dole na obrazovce. Opraveno.
+2. Na mobilu nebyl telefon. Opraveno, je v úvodu i nad formulářem.
+3. Nebylo jasné, že stačí jedna návštěva. Opraveno.
+4. Cena v úvodu neřekla, kolik stojí celý dům. Opraveno.
+5. Odhad neříkal, co v něm chybí. Opraveno.
+6. Chyběly odpovědi na délku mytí, šmouhy a střešní okna. Doplněno.
+7. Nebylo jasné placení, když zákazník není doma. Doplněno.
+8. „Co je v ceně“ vedlo na jiný nadpis. Opraveno, obojí je Ceník.
+9. Nápověda u okna byla hádanka. Opraveno.
+10. Po odeslání formulář vypadal jako neodeslaný. Opraveno.
+11. až 14. Data pro vyhledávače neměla celou adresu, rozsah cen, obě ceny terasy a název webu. Doplněno.
+15. Náhled pro sdílení neprodával. Předělaný.
+16. „Od jara“ by zestárlo. Opraveno.
+17. Stránka 404 neměla kontakt. Doplněno.
+18. Telefon v patičce se špatně trefoval prstem. Opraveno.
+19. Bez JavaScriptu kalkulačka nic neříkala. Doplněno.
+
+# Základní verze
+
 Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. Údaje, které může dodat jen majitel (jméno, telefon, fotka a podobně), vypisoval zvlášť bez srážky.
 
 | Oblast | 1. kolo | 2. kolo | 3. kolo |
@@ -14,7 +67,7 @@ Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. 
 | Spolehlivost, poctivost, právo | 76 | 90 | 96 |
 | **Celkem** | **83** | **93** | **97** |
 
-## 1. kolo, 30 výtek
+### 1. kolo, 30 výtek
 
 1. Kalkulačka vymazala ve formuláři volbu „Okna z obou stran“. Opraveno.
 2. Nasazení propustilo web bez fotky nebo bez ceny. Opraveno.
@@ -47,7 +100,7 @@ Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. 
 29. Náhled pro sdílení neměl popis a cenu. Popis doplněn, cena čeká na schválení.
 30. V kódu zůstaly cizí komentáře. Opraveno.
 
-## 2. kolo, 16 výtek
+### 2. kolo, 16 výtek
 
 1. Lišta s cenou zakrývala prvek vybraný klávesnicí. Opraveno.
 2. Ochrana údajů tvrdila o IP adrese něco, co neplatilo. Opraveno.
@@ -66,7 +119,7 @@ Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. 
 15. Obrázek pro sdílení byl moc velký. Opraveno.
 16. U teras chyběly svátky. Opraveno.
 
-## 3. kolo, 7 drobných výtek
+### 3. kolo, 7 drobných výtek
 
 Opravené po hodnocení, kritik už je znovu neposuzoval.
 
@@ -78,6 +131,6 @@ Opravené po hodnocení, kritik už je znovu neposuzoval.
 6. Ve vysokém kontrastu bylo slabé „−“ a tlačítko bez obrysu.
 7. Nic nepřipomnělo nastavit odesílání e-mailů. Přibyl povinný krok do návodu.
 
-## Co nikdo neověřil
+### Co nikdo neověřil
 
 Safari, Firefox a skutečné telefony, doručení poptávky na e-mail, náhled na Facebooku a odkaz na Českou obchodní inspekci.

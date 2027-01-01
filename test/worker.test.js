@@ -1,0 +1,129 @@
+// Příjem poptávky: kontrola, limity, odeslání přes Resend a odpověď prohlížeči.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import worker from '../src/worker.js';
+
+const ZAKLAD = { jmeno: 'Jana', telefon: '+420 777 123 456', ulice: 'Vrážská 1' };
+const poptavka = (pole = {}, hlavicky = {}) => {
+  const body = new FormData();
+  for (const [k, v] of Object.entries({ ...ZAKLAD, ...pole })) body.set(k, v);
+  return new Request('https://web.cz/api/poptavka', { method: 'POST', body, headers: { Origin: 'https://web.cz', ...hlavicky } });
+};
+const env = (limit = async () => ({ success: true })) => ({
+  LIMIT: { limit },
+  EMAIL_KOMU: 'ja@web.cz',
+  RESEND_API_KEY: 'tajny',
+  ASSETS: { fetch: async () => new Response('soubor') },
+});
+
+// Falešný Resend: odpovídá postupně podle seznamu, poslední odpověď se opakuje. Error znamená výpadek sítě.
+function resend(t, ...odpovedi) {
+  const volani = [];
+  t.mock.method(globalThis, 'fetch', async (url, pozadavek) => {
+    volani.push({ url, ...pozadavek });
+    const o = odpovedi[Math.min(volani.length, odpovedi.length) - 1];
+    if (o instanceof Error) throw o;
+    return Response.json({ name: 'duvod' }, { status: o });
+  });
+  return volani;
+}
+async function posli(req, prostredi = env()) {
+  const cekat = [];
+  const res = await worker.fetch(req, prostredi, { waitUntil: (p) => cekat.push(p) });
+  return { status: res.status, headers: res.headers, telo: await res.json().catch(() => null), cekat };
+}
+
+test('správná poptávka odejde jedním e-mailem', async (t) => {
+  const volani = resend(t, 200);
+  const { status, telo, cekat, headers } = await posli(poptavka({ poznamka: 'a\r\nb' }));
+  assert.equal(status, 200);
+  assert.deepEqual(telo, { ok: true });
+  assert.equal(headers.get('Cache-Control'), 'no-store');
+  assert.equal(cekat.length, 1, 'e-mail dojede, i když zákazník stránku zavře');
+  assert.equal(volani.length, 1);
+  assert.equal(volani[0].url, 'https://api.resend.com/emails');
+  assert.equal(volani[0].method, 'POST');
+  assert.equal(volani[0].headers.Authorization, 'Bearer tajny');
+  assert.ok(volani[0].signal instanceof AbortSignal);
+  const email = JSON.parse(volani[0].body);
+  assert.deepEqual(email.to, ['ja@web.cz']);
+  assert.match(email.text, /Telefon: \+420 777 123 456\n/);
+  assert.match(email.text, /Poznámka: a\nb$/);
+});
+
+test('telefon: projde úplné číslo, neúplné ne', async (t) => {
+  resend(t, 200);
+  for (const telefon of ['777123456', '777 123 456', '+420 777 123 456', '00420777123456', '420 777 123 456', '777-123-456', '+421 905 123 456', '+49 (0)30 1234567'])
+    assert.equal((await posli(poptavka({ telefon }))).status, 200, telefon);
+  for (const telefon of ['', '777 123 45', '+420 777 123 45', '777 123 456 7', '+421 905', 'zavolejte mi prosím'])
+    assert.equal((await posli(poptavka({ telefon }))).status, 400, telefon);
+});
+
+test('chybějící jméno nebo ulice se vrátí s vysvětlením, dlouhý text se zkrátí', async (t) => {
+  const volani = resend(t, 200);
+  assert.match((await posli(poptavka({ jmeno: ' ' }))).telo.chyba, /jméno/);
+  assert.match((await posli(poptavka({ ulice: '' }))).telo.chyba, /ulici/);
+  assert.equal(volani.length, 0);
+  await posli(poptavka({ poznamka: `${'x'.repeat(999)}KONEC` }));
+  assert.match(JSON.parse(volani[0].body).text, /xK$/);
+});
+
+test('vyplněná past poptávku jen označí, nezahodí', async (t) => {
+  const volani = resend(t, 200);
+  assert.equal((await posli(poptavka({ past: 'https://spam.cz' }))).status, 200);
+  assert.match(JSON.parse(volani[0].body).subject, /^\[možná robot\] Okna: Jana/);
+});
+
+test('cizí web, jiná metoda, obří požadavek a moc pokusů se odmítnou', async (t) => {
+  const volani = resend(t, 200);
+  assert.equal((await posli(poptavka({}, { Origin: 'https://jiny.cz' }))).status, 403);
+  const get = await posli(new Request('https://web.cz/api/poptavka'));
+  assert.equal(get.status, 405);
+  assert.equal(get.headers.get('Allow'), 'POST');
+  assert.equal((await posli(poptavka({}, { 'Content-Length': '50000' }))).status, 413);
+  assert.equal((await posli(poptavka({ poznamka: 'x'.repeat(50_000) }))).status, 400, 'bez Content-Length rozhodne skutečná velikost');
+  const klice = [];
+  const plno = env(async ({ key }) => { klice.push(key); return { success: false }; });
+  assert.equal((await posli(poptavka({}, { 'CF-Connecting-IP': '1.2.3.4' }), plno)).status, 429);
+  assert.deepEqual(klice, ['1.2.3.4']);
+  assert.equal(volani.length, 0);
+});
+
+test('porucha počítadla poptávku nezastaví', async (t) => {
+  resend(t, 200);
+  assert.equal((await posli(poptavka(), env(async () => { throw new Error('limit'); }))).status, 200);
+});
+
+test('výpadek Resendu se zkusí jednou znovu se stejným klíčem', async (t) => {
+  for (const vypadek of [503, 429, 409, new Error('síť')]) {
+    const volani = resend(t, vypadek, 200);
+    assert.equal((await posli(poptavka())).status, 200, String(vypadek));
+    assert.equal(volani.length, 2);
+    assert.match(volani[0].headers['Idempotency-Key'], /^[0-9a-f]{64}$/);
+    assert.equal(volani[0].headers['Idempotency-Key'], volani[1].headers['Idempotency-Key']);
+  }
+});
+
+test('když e-mail neodejde, zákazník to ví a do logu nejdou osobní údaje', async (t) => {
+  const log = t.mock.method(console, 'error', () => {});
+  const volani = resend(t, 401);
+  assert.equal((await posli(poptavka())).status, 502);
+  assert.equal(volani.length, 1, 'špatný klíč se znovu nezkouší');
+  resend(t, 500);
+  assert.equal((await posli(poptavka())).status, 502);
+  assert.deepEqual(log.mock.calls.map((c) => c.arguments), [['poptavka_neodeslana', '401 duvod'], ['poptavka_neodeslana', '500 duvod']]);
+});
+
+test('bez JavaScriptu prohlížeč dostane stránku, ne JSON', async (t) => {
+  resend(t, 200);
+  const html = { Accept: 'text/html,application/xhtml+xml' };
+  const ok = await posli(poptavka({}, html));
+  assert.deepEqual([ok.status, ok.headers.get('Location')], [303, '/odeslano']);
+  const chyba = await posli(poptavka({ telefon: '1' }, html));
+  assert.deepEqual([chyba.status, chyba.headers.get('Location')], [303, '/neodeslano']);
+});
+
+test('ostatní adresy jsou statické soubory', async () => {
+  const res = await worker.fetch(new Request('https://web.cz/'), env(), {});
+  assert.equal(await res.text(), 'soubor');
+});

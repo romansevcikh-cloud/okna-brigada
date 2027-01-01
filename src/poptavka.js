@@ -1,23 +1,31 @@
 // Obsah poptávky: kontrola polí z formuláře a e-mail, který z nich vznikne.
-const POLE = { jmeno: 80, telefon: 30, ulice: 120, sluzba: 60, odhad: 200, poznamka: 1000 };
+const POLE = { jmeno: 80, telefon: 30, ulice: 120, sluzba: 60, odhad: 250, poznamka: 1000 };
+
+// České číslo má přesně 9 číslic, s předvolbou i bez ní. Cizí musí začínat předvolbou.
+// Stejný výraz je v atributu pattern ve formuláři, shodu hlídá test.
+export const TELEFON = String.raw`((\+|00)?\s*420[\s\-.\/]*)?(\d[\s\-.\/]*){9}|(\+|00)(?!\s*420)(\s*[\s\-.\/\(\)]*\d){8,15}`;
+const telefonRe = new RegExp(`^(?:${TELEFON})$`, 'v');
 
 export function zkontroluj(form) {
   const data = {};
   for (const [pole, max] of Object.entries(POLE)) {
     const v = form.get(pole);
-    data[pole] = typeof v === 'string' ? v.trim().slice(0, max) : '';
+    // Prohlížeč počítá konec řádku jako jeden znak, ale posílá dva.
+    data[pole] = typeof v === 'string' ? v.replaceAll('\r\n', '\n').trim().slice(0, max) : '';
   }
   if (!data.jmeno) return { chyba: 'Napište prosím jméno.' };
-  if (data.telefon.replace(/\D/g, '').length < 9) return { chyba: 'Telefon má mít aspoň 9 číslic.' };
+  if (!telefonRe.test(data.telefon)) return { chyba: 'Zkontrolujte prosím telefon, má mít 9 číslic.' };
   if (!data.ulice) return { chyba: 'Napište prosím ulici.' };
+  // Skryté pole vyplní robot, ale občas i správce hesel. Poptávka se proto nezahodí, jen se označí.
+  data.moznaRobot = Boolean(form.get('past'));
   return { data };
 }
 
-const zprava = (data, komu) => ({
+export const zprava = (data, komu) => ({
   // Z adresy resend.dev jde psát jen na e-mail majitele účtu Resend, což tady stačí.
   from: 'Poptávka z webu <onboarding@resend.dev>',
   to: [komu],
-  subject: `Okna: ${data.jmeno}, ${data.ulice}`.replace(/\s+/g, ' '),
+  subject: `${data.moznaRobot ? '[možná robot] ' : ''}Okna: ${data.jmeno}, ${data.ulice}`.replace(/\s+/g, ' '),
   text: [
     `Jméno: ${data.jmeno}`,
     `Telefon: ${data.telefon}`,
@@ -27,25 +35,3 @@ const zprava = (data, komu) => ({
     `Poznámka: ${data.poznamka || 'žádná'}`,
   ].join('\n'),
 });
-
-// Vrátí true, když Resend e-mail přijal. Výpadek zkusí jednou znovu se stejným klíčem, takže e-mail nepřijde dvakrát.
-export async function posli(data, env) {
-  const pozadavek = {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      'Content-Type': 'application/json',
-      'Idempotency-Key': crypto.randomUUID(),
-    },
-    body: JSON.stringify(zprava(data, env.EMAIL_KOMU)),
-  };
-  let stav;
-  for (let pokus = 0; pokus < 2; pokus++) {
-    const res = await fetch('https://api.resend.com/emails', { ...pozadavek, signal: AbortSignal.timeout(6000) }).catch(() => null);
-    if (res?.ok) return true;
-    stav = res?.status ?? 'bez odpovědi';
-    if (res && res.status < 500 && res.status !== 429) break; // špatný klíč nebo adresa, druhý pokus nepomůže
-  }
-  console.error('poptavka_neodeslana', stav);
-  return false;
-}

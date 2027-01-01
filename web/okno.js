@@ -158,6 +158,6 @@ nastavRozmery();
 napen(pena);
 pripravStirani();
 sterka.hidden = false;
-napoveda.textContent = 'Pravé křídlo nechávám na vás.';
+napoveda.textContent = 'Pravé křídlo si zkuste umýt sami.';
 new ResizeObserver(prekresli).observe(sklo);
 predved();

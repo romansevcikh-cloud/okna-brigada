@@ -32,20 +32,22 @@ form.addEventListener('submit', async (e) => {
     return;
   }
 
-  hotovo.hidden = chyba.hidden = true;
+  chyba.hidden = true;
   tlacitko.disabled = true;
   tlacitko.textContent = 'Odesílám…';
   const text = await odesli();
   tlacitko.disabled = false;
-  tlacitko.textContent = 'Domluvit změření';
-  tlacitko.focus({ preventScroll: true }); // vypnuté tlačítko o fokus přišlo
+  tlacitko.textContent = 'Domluvit termín';
 
   if (text) {
     document.getElementById('chyba-text').textContent = text;
     chyba.hidden = false;
+    tlacitko.focus({ preventScroll: true }); // vypnuté tlačítko o fokus přišlo
   } else {
-    form.reset();
+    form.hidden = true;
     hotovo.hidden = false;
+    hotovo.focus({ preventScroll: true });
+    hotovo.scrollIntoView({ block: 'center' });
   }
 });
 
