@@ -2,11 +2,11 @@
 
 Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísnější kritiky. Každý ho vrací, dokud neřekne „hotovo na 100 %“. Údaje, které může dodat jen majitel, se nepočítají.
 
-| Kritik | 1. kolo | 2. kolo | 3. kolo |
-| --- | --- | --- | --- |
-| Backend | 70 | 91 | 93 |
-| SEO a prodej | 86 | 94 | 98 |
-| Vzhled | 71 | 90 | 94 |
+| Kritik | 1. kolo | 2. kolo | 3. kolo | 4. kolo |
+| --- | --- | --- | --- | --- |
+| Backend | 70 | 91 | 93 | 98 |
+| SEO a prodej | 86 | 94 | 98 | 99 |
+| Vzhled | 71 | 90 | 94 | |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -159,12 +159,24 @@ Všechny opravené, čtyři z nich až napodruhé (body 2, 5, 6 a 7 v 2. kole).
 6. Obrázek pro sdílení měl starý zlom nadpisu. Opraveno.
 7. Omezený pohyb nevypnul doklouznutí stěrky. Opraveno.
 
+## Backend, 4. kolo, 2 výtky
+
+1. Ostré sestavení pustilo prázdný soubor, třeba zapomenutý film. Opraveno, prázdný soubor se počítá jako chybějící.
+2. Testy nehlídaly hlavičku e-mailu a zkrácení jména, telefonu a odhadu. Doplněno.
+
+Při vlastní kontrole se našlo ještě, že `3d/vse.sh` přišel při úpravách o většinu kroků. Opraveno.
+
+## SEO a prodej, 4. kolo, 2 výtky
+
+1. Pod parapetem v úvodu prosvítal na mobilu druhý, světlý parapet. Opraveno, stín stromu se kreslí na holou zeď.
+2. Zákazník s terasou nevěděl, co má připravit. Doplněno do otázek, majitel to ještě potvrdí.
+
 # Základní verze
 
 Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. Údaje, které může dodat jen majitel (jméno, telefon, fotka a podobně), vypisoval zvlášť bez srážky.
 
-| Oblast | 1. kolo | 2. kolo | 3. kolo |
-| --- | --- | --- | --- |
+| Oblast | 1. kolo | 2. kolo | 3. kolo | 4. kolo |
+| --- | --- | --- | --- | --- |
 | Vzhled a originalita | 84 | 93 | 97 |
 | Konverze a srozumitelnost | 80 | 95 | 97 |
 | Čeština | 87 | 96 | 98 |

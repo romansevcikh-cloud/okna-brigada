@@ -47,6 +47,7 @@ test('správná poptávka odejde jedním e-mailem', async (t) => {
   assert.equal(volani[0].url, 'https://api.resend.com/emails');
   assert.equal(volani[0].method, 'POST');
   assert.equal(volani[0].headers.Authorization, 'Bearer tajny');
+  assert.equal(volani[0].headers['Content-Type'], 'application/json');
   assert.ok(volani[0].signal instanceof AbortSignal);
   assert.deepEqual(limit.mock.calls[0].arguments, [6000]);
   const email = JSON.parse(volani[0].body);
@@ -65,7 +66,7 @@ test('neúplný telefon poptávku zastaví', async (t) => {
 
 test('v e-mailu je celá poptávka', async (t) => {
   const volani = resend(t, 200);
-  const pole = { ulice: 'Karlštejnská 1234, Všenory', sluzba: 'Okna i terasa', odhad: 'Okna z obou stran: 8× běžné okno, asi 1 450 Kč', poznamka: 'V patře jsou žaluzie.' };
+  const pole = { jmeno: 'Maximiliána Novotná-Černohorská', telefon: 'tel. (+420) 777 123 456', ulice: 'Karlštejnská 1234, Všenory', sluzba: 'Okna i terasa', odhad: 'Okna z obou stran: 2× malé okno, 8× běžné okno, 1× balkonové dveře, 2× velké prosklení, asi 3 050 Kč, terasa zvlášť', poznamka: 'V patře jsou žaluzie.' };
   await posli(poptavka(pole));
   const { text } = JSON.parse(volani[0].body);
   for (const hodnota of Object.values(pole)) assert.ok(text.includes(hodnota), hodnota);

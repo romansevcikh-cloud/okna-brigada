@@ -1,6 +1,6 @@
 // Doplní údaje z udaje.json do web/ a výsledek uloží do dist/.
 // --ostra skončí chybou, když na webu něco chybí (používá ji nasazení).
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fixHtml } from './src/typografie.mjs';
 import { chybejici, dopln } from './src/udaje.js';
 
@@ -20,12 +20,12 @@ for (const sada of ['latin', 'latin-ext']) {
   cpSync(`node_modules/@fontsource-variable/sofia-sans/files/${f}`, `dist/pisma/${f}`);
 }
 
-// Každý obrázek, skript a styl, na který web odkazuje, musí v dist/ opravdu být.
+// Každý obrázek, skript a styl, na který web odkazuje, musí v dist/ opravdu být a nesmí být prázdný.
 const ODKAZ = /["'(](?:\.?\/)?((?:obrazky\/|pisma\/)?[\w-]+\.(?:webp|avif|mp4|jpe?g|png|svg|woff2|css|js))["')]/gi;
 const odkazy = readdirSync('dist')
   .filter((f) => /\.(html|css|js)$/.test(f))
   .flatMap((f) => [...readFileSync(`dist/${f}`, 'utf8').matchAll(ODKAZ)].map(([, soubor]) => soubor));
-for (const soubor of new Set(odkazy)) if (!existsSync(`dist/${soubor}`)) chybi.push(`soubor ${soubor}`);
+for (const soubor of new Set(odkazy)) if (!statSync(`dist/${soubor}`, { throwIfNoEntry: false })?.size) chybi.push(`soubor ${soubor}`);
 
 if (chybi.length) console.error(`Na webu chybí nebo je špatně napsané: ${chybi.join(', ')}`);
 if (chybi.length && process.argv.includes('--ostra')) process.exit(1);

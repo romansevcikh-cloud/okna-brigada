@@ -8,7 +8,7 @@ Potřebuješ [Node.js](https://nodejs.org) 22.19 nebo novější. Všechny pří
 
 1. **Příprava.** `npm install` stáhne nástroje. Stačí jednou.
 2. **Údaje a ceny.** Doplň je v `udaje.json`. Co chybí, svítí na webu růžově, vyhledávače ho zatím neindexují a nasazení skončí chybou se seznamem, co doplnit. Doménu piš bez `https://`. Znaky `" < > & \` v údajích nepoužívej.
-   - **Sliby.** Než nastavíš `"slibyPotvrzene": true`, přečti si na webu, co zákazníkům slibuješ: víkend bez příplatku, mytí hned po měření, asi tři hodiny na 11 oken, opravu šmouh zdarma, fotky po umytí, náhradu škody a mytí střešních oken. Co nechceš slíbit, v `web/index.html` přepiš.
+   - **Sliby.** Než nastavíš `"slibyPotvrzene": true`, přečti si na webu, co zákazníkům slibuješ: víkend bez příplatku, mytí hned po měření, asi tři hodiny na 11 oken, opravu šmouh zdarma, fotky po umytí, náhradu škody, mytí střešních oken a vlastní tlakový čistič na terasy. Co nechceš slíbit, v `web/index.html` přepiš.
 3. **Fotka.** Ulož ji jako `web/ja.jpg` a v `web/index.html` nahraď `<mark class="chybi">[fotka]</mark>` řádkem `<img src="ja.jpg" alt="Tvoje jméno s teleskopickou stěrkou" width="288" height="288" loading="lazy">`. Popis v `alt` uprav podle toho, co na fotce je.
 4. **E-maily.** Založ si účet na [resend.com](https://resend.com) s e-mailem, na který mají poptávky chodit. V části API Keys vytvoř klíč s právem Sending access. Klíč nikam neukládej ani neposílej, vložíš ho v dalším kroku.
 5. **Cloudflare.** Založ si účet na [cloudflare.com](https://dash.cloudflare.com/sign-up) a přihlas se příkazem `npx wrangler login`. Pak zadej dvě tajné hodnoty, každou zvlášť:
