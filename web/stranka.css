@@ -400,7 +400,7 @@ main > .cenik {
 main > .patro {
   background: var(--plocha);
   padding-inline: 0;
-  padding-bottom: 0;
+  padding-bottom: 1rem;
 }
 .patro-text {
   margin-inline: max(var(--okraj), (100% - var(--sirka)) / 2);
@@ -594,6 +594,9 @@ main > .terasy {
 .porovnani input:focus-visible + .delitko::after {
   outline: 3px solid var(--sklo);
   outline-offset: 3px;
+}
+.patro .popisek {
+  margin: 1rem max(var(--okraj), (100% - var(--sirka)) / 2);
 }
 .popisek {
   font-size: 1rem;
@@ -1121,13 +1124,19 @@ details[open]::details-content {
 
 /* Bez JavaScriptu nemá smysl nic, co se ovládá skriptem. */
 @media (scripting: none) {
-  .cena {
+  main > .cena {
     padding-bottom: 2.5rem;
+  }
+  .cena noscript p {
+    margin-top: 1rem;
   }
   .cena .podnadpis,
   .dum,
   .kalkulacka,
-  .prehrat {
+  .prehrat,
+  .stirani,
+  .porovnani input,
+  .delitko::after {
     display: none;
   }
 }

@@ -14,4 +14,6 @@ for (const udalost of ['play', 'pause', 'ended']) film.addEventListener(udalost,
 // Když prohlížeč přehrání odmítne, zůstane úvodní obrázek a tlačítko.
 const prehraj = () => film.play().catch(popis);
 tlacitko.addEventListener('click', () => (film.paused ? prehraj() : film.pause()));
-if (!klid) azBudeVidet(film, prehraj);
+// Při omezeném pohybu film sám nezačne, ať je vidět aspoň rozdělaná práce.
+if (klid) film.poster = film.dataset.posterKlid;
+else azBudeVidet(film, prehraj);

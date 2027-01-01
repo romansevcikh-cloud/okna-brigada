@@ -20,6 +20,12 @@ test('navigace na /api/poptavka spustí Worker, ne statické soubory', { timeout
     const res = await odeslat();
     assert.equal(res.statusCode, 303);
     assert.equal(res.headers.location, '/neodeslano');
+
+    // Safari si film vyžádá po částech a bez odpovědi 206 ho nepřehraje.
+    const cast = await fetch(`${origin}/obrazky/film.mp4`, { headers: { Range: 'bytes=0-99' } });
+    assert.equal(cast.status, 206);
+    assert.match(cast.headers.get('Content-Range'), /^bytes 0-99\/\d+$/);
+    assert.equal((await cast.arrayBuffer()).byteLength, 100);
   } finally {
     await worker.dispose();
   }

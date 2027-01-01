@@ -2,11 +2,11 @@
 
 Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísnější kritiky. Každý ho vrací, dokud neřekne „hotovo na 100 %“. Údaje, které může dodat jen majitel, se nepočítají.
 
-| Kritik | 1. kolo | 2. kolo | 3. kolo | 4. kolo |
-| --- | --- | --- | --- | --- |
-| Backend | 70 | 91 | 93 | 98 |
-| SEO a prodej | 86 | 94 | 98 | 99 |
-| Vzhled | 71 | 90 | 94 | |
+| Kritik | 1. kolo | 2. kolo | 3. kolo | 4. kolo | 5. kolo |
+| --- | --- | --- | --- | --- | --- |
+| Backend | 70 | 91 | 93 | 98 | 95 |
+| SEO a prodej | 86 | 94 | 98 | 99 | 99 |
+| Vzhled | 71 | 90 | 94 | 96 | |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -170,6 +170,30 @@ Při vlastní kontrole se našlo ještě, že `3d/vse.sh` přišel při úpravá
 
 1. Pod parapetem v úvodu prosvítal na mobilu druhý, světlý parapet. Opraveno, stín stromu se kreslí na holou zeď.
 2. Zákazník s terasou nevěděl, co má připravit. Doplněno do otázek, majitel to ještě potvrdí.
+
+## Backend, 5. kolo, 4 výtky
+
+Skóre kleslo, protože přibyl skutečný film.
+
+1. Film by se v Safari na iPhonu a Macu nepřehrál, protože statické soubory na Cloudflare neumějí posílat části. Opraveno (`src/rozsah.js`), hlídají to testy. Na skutečném iPhonu se ověří po nasazení.
+2. Test nehlídal prázdný soubor. Doplněno.
+3. Bez JavaScriptu zůstal u terasy posuvník, který nic nedělal. Opraveno.
+4. `3d/vse.sh` nevytvořil úvodní obrázek filmu. Opraveno, postup pro `og.jpg` je v README.
+
+## SEO a prodej, 5. kolo, 3 výtky
+
+1. Pěna ve filmu vypadala jako zazděné okno. Opraveno, film je celý nový.
+2. U filmu nebylo řečeno, že jde o počítačový model. Doplněno pod film i do patičky.
+3. Bez JavaScriptu se text u kalkulačky lepil na okraj. Opraveno.
+
+## Vzhled, 4. kolo, 6 výtek
+
+1. Pěna ve filmu vypadala jako omítka. Opraveno, prosvítá, má bubliny a stékající vodu.
+2. V odrazu stromu visely listy ve vzduchu. Opraveno, ve skle se odráží nebe a koruna stromu za plotem.
+3. Stěrka se mezi tahy vracela moc rychle a trhaně. Opraveno, návrat trvá půl vteřiny a pohyb je rozmazaný jako u kamery.
+4. Úvodní obrázek nenavazoval na začátek filmu. Opraveno, je to první snímek. Rozdělané okno zůstalo pro omezený pohyb.
+5. Film byl na velké obrazovce měkký. Opraveno, počítač dostane Full HD, mobil menší verzi.
+6. Bez JavaScriptu byl text nalepený na nadpis a okna v ceníku zůstala zapěněná. Opraveno.
 
 # Základní verze
 

@@ -187,11 +187,13 @@
     <p>Myju teleskopickou tyčí. Žebřík vám o fasádu neopřu.</p>
   </div>
   <figure>
-    <video id="film" width="1280" height="720" muted playsinline preload="none" poster="obrazky/film.webp" aria-label="Stěrka na dlouhé tyči myje okno v prvním patře.">
+    <video id="film" width="1280" height="720" muted playsinline preload="none" poster="obrazky/film.webp" data-poster-klid="obrazky/film-pul.webp" aria-label="Stěrka na dlouhé tyči myje okno v prvním patře.">
+      <source src="obrazky/film-velky.mp4" type="video/mp4" media="(min-width: 60rem)">
       <source src="obrazky/film.mp4" type="video/mp4">
     </video>
     <button type="button" id="prehrat" class="prehrat">Přehrát</button>
   </figure>
+  <p class="popisek">Počítačový model, ne záznam zakázky.</p>
 </section>
 
 <section class="postup vedlejsi" id="postup" aria-labelledby="postup-h">
@@ -278,7 +280,7 @@
   <p>{{nazev}}<br>{{jmeno}}, IČO {{ico}}, {{ulice}}, {{psc}} {{obec}}</p>
   <p><a href="tel:{{=telefonOdkaz}}">{{telefon}}</a><br><a href="mailto:{{=email}}">{{email}}</a></p>
   <p>Spor, který spolu nevyřešíme, řeší mimosoudně <a href="https://eportal.coi.gov.cz/#/zivotni-situace/pro-spotrebitele/informace-o-mimosoudnim-reseni-spotrebitelskych-sporu-adr">Česká obchodní inspekce</a>.<br><a href="ochrana-udaju">Ochrana osobních údajů</a></p>
-  <p>Dům, okna a terasa na obrázcích jsou počítačové modely.</p>
+  <p>Dům, okna a terasa na obrázcích a ve filmu jsou počítačové modely.</p>
 </footer>
 </body>
 </html>

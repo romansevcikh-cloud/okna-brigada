@@ -51,6 +51,8 @@ test('ostré sestavení projde jen úplné', () => {
   writeFileSync(stranka, `${sFotkou}[fotka]`);
   assert.throws(() => sestav(plne), /fotka/);
   writeFileSync(stranka, sFotkou);
+  writeFileSync(join(kopie, 'web/obrazky/dum.webp'), '');
+  assert.throws(() => sestav(plne), /soubor obrazky\/dum\.webp/);
   rmSync(join(kopie, 'web/obrazky/dum.webp'));
   assert.throws(() => sestav(plne), /soubor obrazky\/dum\.webp/);
 });

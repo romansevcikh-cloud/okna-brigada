@@ -1,6 +1,7 @@
-// Přijímá poptávky z formuláře na /api/poptavka, všechno ostatní jsou statické soubory z dist/.
+// Přijímá poptávky z formuláře na /api/poptavka, po částech posílá film, všechno ostatní jsou statické soubory z dist/.
 import { zkontroluj, zprava } from './poptavka.js';
 import { posliEmail } from './resend.js';
+import { castSouboru } from './rozsah.js';
 
 const NEJVIC_BAJTU = 20_000; // vyplněný formulář má nejvýš pár kilobajtů
 
@@ -53,7 +54,7 @@ async function prijmi(req, env, ctx) {
 
 export default {
   async fetch(req, env, ctx) {
-    if (new URL(req.url).pathname !== '/api/poptavka') return env.ASSETS.fetch(req);
+    if (new URL(req.url).pathname !== '/api/poptavka') return castSouboru(req, await env.ASSETS.fetch(req));
     return odpoved(req, ...(await prijmi(req, env, ctx)));
   },
 };

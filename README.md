@@ -39,14 +39,14 @@ EMAIL_KOMU=tvuj@email.cz
 - `udaje.json` jméno, kontakt a ceny
 - `web/` stránky, obrázky, styly (`styl.css` společné věci, `uvod.css` první obrazovka, `stranka.css` zbytek) a skripty: `okno.js` (umývací okno v úvodu), `kalkulacka.js` a `dum.js` (cena a dům vedle ní), `poptavka.js` (formulář), `pohyb.js` (film a stírání), `terasa.js` (posuvník)
 - `web/_headers` bezpečnostní hlavičky a ukládání do mezipaměti
-- `src/worker.js` příjem poptávky, `src/poptavka.js` kontrola polí a text e-mailu, `src/resend.js` odeslání
+- `src/worker.js` příjem poptávky, `src/poptavka.js` kontrola polí a text e-mailu, `src/resend.js` odeslání, `src/rozsah.js` posílá film po částech, jinak ho Safari nepřehraje
 - `web/poptavka.js` formulář, `web/odeslani.js` jeho odeslání, `web/telefon.js` kontrola telefonu (používá ji i server)
 - `web/zobrazeni.js` spustí animaci, až když je vidět
 - `src/udaje.js` doplnění údajů do stránek, `src/typografie.mjs` pevné mezery
 - `build.mjs` sestaví web do `dist/`, `nahled.mjs` z něj udělá náhled
 - `wrangler.jsonc` nastavení Cloudflare
 - `test/` testy
-- `3d/` skripty, které vykreslily obrázky a film. Všechno spustí `3d/vse.sh`, trvá to asi dvě hodiny.
+- `3d/` skripty, které vykreslily obrázky a film. Všechno spustí `3d/vse.sh`, trvá to asi tři hodiny. Jen `web/og.jpg` (obrázek pro sdílení) je snímek první obrazovky 1200 × 630 upravený ručně, po změně úvodu ho vyfoť znovu.
 - `docs/kritika.md` výtky kritiků a co se s nimi stalo, `docs/znaky-ai.md` čemu se vzhled vyhýbá
 
 ## Známé omezení
