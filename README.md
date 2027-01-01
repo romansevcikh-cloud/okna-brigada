@@ -5,7 +5,7 @@ Jedna stránka s kalkulačkou ceny a poptávkovým formulářem. Běží jako Cl
 ## Co doplnit před spuštěním
 
 1. Údaje a ceny v `udaje.json`. Dokud některý chybí, na webu svítí růžově, vyhledávače web neindexují a `npm run deploy` ho odmítne nasadit.
-2. Fotku: ulož ji jako `web/ja.jpg` a v `web/index.html` nahraď `<mark class="chybi">[fotka]</mark>` obrázkem.
+2. Fotku: ulož ji jako `web/ja.jpg` a v `web/index.html` nahraď `<mark class="chybi">[fotka]</mark>` řádkem `<img src="ja.jpg" alt="Tvoje jméno s teleskopickou stěrkou" width="288" height="288" loading="lazy">`. Alt uprav podle toho, co na fotce je.
 3. Poptávky chodí e-mailem přes Resend: `npx wrangler secret put RESEND_API_KEY` a `npx wrangler secret put EMAIL_KOMU`. Bez vlastní domény v Resendu musí být `EMAIL_KOMU` e-mail, na který je účet Resend založený.
 
 ## Příkazy

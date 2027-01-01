@@ -10,7 +10,9 @@ const POPISKY = {
 };
 
 export const chybejici = (udaje) =>
-  Object.keys(udaje).filter((k) => udaje[k] === '' || udaje[k] == null).map((k) => POPISKY[k] ?? k);
+  Object.keys({ ...POPISKY, ...udaje })
+    .filter((k) => udaje[k] === '' || udaje[k] == null)
+    .map((k) => POPISKY[k] ?? k);
 
 export function dopln(text, udaje) {
   const hodnoty = {

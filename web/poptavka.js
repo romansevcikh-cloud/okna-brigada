@@ -20,7 +20,10 @@ async function odesli() {
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const povinna = [...form.querySelectorAll('[required]')];
-  povinna.forEach(oznac);
+  for (const pole of povinna) {
+    pole.value = pole.value.trim();
+    oznac(pole);
+  }
   const spatne = povinna.find((pole) => !pole.validity.valid);
   if (spatne) {
     spatne.focus();
@@ -33,6 +36,7 @@ form.addEventListener('submit', async (e) => {
   const text = await odesli();
   tlacitko.disabled = false;
   tlacitko.textContent = 'Domluvit změření';
+  tlacitko.focus({ preventScroll: true }); // vypnuté tlačítko o fokus přišlo
 
   if (text) {
     document.getElementById('chyba-text').textContent = text;
