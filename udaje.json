@@ -1,0 +1,16 @@
+{
+  "domena": "",
+  "jmeno": "",
+  "telefon": "",
+  "email": "",
+  "ico": "",
+  "sidlo": "",
+  "cenaObe": 100,
+  "cenaVenku": 60,
+  "minimum": 900,
+  "site": 25,
+  "zaluzie": 60,
+  "terasa": 80,
+  "terasaMech": 120,
+  "terasaMinimum": 1500
+}

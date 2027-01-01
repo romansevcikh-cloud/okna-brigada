@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mytí oken Černošice od {{=cenaVenku}} Kč/m², i o víkendu</title>
+<meta name="description" content="Umyju vám okna v Černošicích včetně rámů a parapetů. Z obou stran {{=cenaObe}} Kč/m², jen zvenku {{=cenaVenku}} Kč/m². Víkend bez příplatku, cenu znáte předem.">
+<meta name="robots" content="{{=robots}}">
+<link rel="canonical" href="{{=web}}/">
+<meta name="theme-color" content="#0b4a41">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Mytí oken v Černošicích, i o víkendu">
+<meta property="og:description" content="Přijedu, změřím a řeknu cenu. Myju, až když souhlasíte. Z obou stran {{=cenaObe}} Kč/m².">
+<meta property="og:url" content="{{=web}}/">
+<meta property="og:image" content="{{=web}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="pisma/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styl.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "{{=web}}/#sluzba",
+  "name": "Mytí oken Černošice",
+  "description": "Mytí oken v domech, bytech a provozovnách v Černošicích, včetně rámů a parapetů.",
+  "url": "{{=web}}/",
+  "image": "{{=web}}/og.png",
+  "telephone": "{{=telefon}}",
+  "email": "{{=email}}",
+  "address": { "@type": "PostalAddress", "addressLocality": "Černošice", "postalCode": "252 28", "addressRegion": "Středočeský kraj", "addressCountry": "CZ" },
+  "areaServed": { "@type": "City", "name": "Černošice" },
+  "currenciesAccepted": "CZK",
+  "paymentAccepted": "Hotovost, bankovní převod, QR platba",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Ceník",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mytí oken z obou stran včetně rámů a parapetů" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": {{=cenaObe}}, "priceCurrency": "CZK", "unitCode": "MTK" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mytí oken jen zvenku včetně rámů a venkovních parapetů" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": {{=cenaVenku}}, "priceCurrency": "CZK", "unitCode": "MTK" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Čištění terasy a dlažby tlakovou vodou" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": {{=terasa}}, "priceCurrency": "CZK", "unitCode": "MTK" } }
+    ]
+  }
+}
+</script>
+<script type="module" src="kalkulacka.js"></script>
+<script type="module" src="poptavka.js"></script>
+<script type="module" src="okno.js"></script>
+</head>
+<body>
+<a class="preskocit" href="#obsah">Přejít na obsah</a>
+
+<header class="hlavicka">
+  <a class="logo" href="#obsah">Mytí oken Černošice</a>
+  <nav aria-label="Hlavní navigace">
+    <a href="#cenik">Co je v ceně</a>
+    <a href="#postup">Jak to probíhá</a>
+    <a href="#terasy">Terasy</a>
+    <a href="#otazky">Otázky</a>
+  </nav>
+  <a class="tlacitko maly" href="#cena">Spočítat cenu</a>
+</header>
+
+<main id="obsah">
+
+<section class="uvod">
+  <div class="uvod-text">
+    <h1>Mytí oken v&nbsp;Černošicích</h1>
+    <p class="perex">Přijedu, změřím okna a řeknu cenu. Myju, až když souhlasíte. I o víkendu, bez příplatku.</p>
+    <div class="akce">
+      <a class="tlacitko" href="#cena">Spočítat cenu</a>
+      <a href="#kontakt">Nechat rovnou kontakt</a>
+    </div>
+  </div>
+  <div class="okno">
+    <div class="sklo" id="sklo">
+      <svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Výhled z okna na kopce, řeku a domy pod lesem">
+        <defs>
+          <linearGradient id="nebe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5db4d8"/><stop offset=".62" stop-color="#d6eef2"/></linearGradient>
+          <linearGradient id="voda" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ec"/><stop offset="1" stop-color="#4f9fbe"/></linearGradient>
+          <path id="smrk" d="M0-46 9-26H5L14-8H8L18 10H-18L-8-8H-14L-5-26H-9Z"/>
+        </defs>
+        <path fill="url(#nebe)" d="M0 0h800v700H0z"/>
+        <circle cx="610" cy="150" r="46" fill="#fff6cf"/>
+        <g fill="#fff"><path d="M92 176c6-28 42-34 56-12 12-14 40-8 42 12 22-2 30 22 12 30H84c-20-4-14-30 8-30Z"/><path opacity=".8" d="M402 96c5-20 32-24 42-8 10-10 30-5 31 9 16-1 22 16 9 22h-86c-14-3-10-23 4-23Z"/></g>
+        <path fill="#8fc4b4" d="M0 372C120 300 210 318 320 350S560 268 800 330v370H0z"/>
+        <path fill="#4f9c84" d="M0 430c90-44 190-52 300-14s270-62 500-6v290H0z"/>
+        <g fill="#2f7d68"><use href="#smrk" x="40" y="424"/><use href="#smrk" x="78" y="410"/><use href="#smrk" x="112" y="402"/><use href="#smrk" x="150" y="398"/><use href="#smrk" x="520" y="398"/><use href="#smrk" x="556" y="390"/><use href="#smrk" x="596" y="386"/><use href="#smrk" x="636" y="388"/><use href="#smrk" x="676" y="390"/><use href="#smrk" x="716" y="396"/><use href="#smrk" x="754" y="402"/></g>
+        <path fill="#86bf62" d="M0 492c140-50 300-34 430-20s250-30 370-16v244H0z"/>
+        <g>
+          <path fill="#fff" d="M196 448h84v58h-84z"/><path fill="#d9603b" d="m184 450 54-40 54 40z"/><path fill="#2d6f8c" d="M208 462h18v18h-18zM248 462h18v18h-18z"/>
+          <path fill="#ffe9a8" d="M330 462h70v50h-70z"/><path fill="#b9482a" d="m320 464 45-34 45 34z"/><path fill="#2d6f8c" d="M342 474h15v16h-15zM372 474h15v16h-15z"/>
+          <path fill="#fff" d="M560 440h96v62h-96z"/><path fill="#d9603b" d="m548 442 60-44 60 44z"/><path fill="#2d6f8c" d="M574 454h20v20h-20zM622 454h20v20h-20z"/>
+        </g>
+        <g fill="#3f8a4a"><circle cx="164" cy="486" r="24"/><circle cx="306" cy="496" r="17"/><circle cx="440" cy="490" r="23"/><circle cx="520" cy="490" r="20"/><circle cx="694" cy="484" r="27"/></g>
+        <path fill="url(#voda)" d="M0 560c170-34 300 14 470-8s240-34 330-24v86c-140-10-230 20-380 30S140 622 0 650z"/>
+        <path d="M90 590h80M250 606h110M520 584h90M640 570h60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+        <path fill="#5f9f45" d="M0 648c180-34 300 20 470-4s230-34 330-22v78H0z"/>
+      </svg>
+      <canvas id="pena" aria-hidden="true"></canvas>
+      <svg id="sterka" viewBox="-110 -30 220 620" aria-hidden="true" hidden>
+        <path d="M0 10v570" stroke="#e9eef0" stroke-width="11"/><path d="M0 200v380" stroke="#0b4a41" stroke-width="16"/>
+        <path d="M-9 0h18v44H-9z" fill="#0b4a41"/><path d="M-100-8h200v13h-200z" fill="#c9a24a"/><path d="M-104-16h208v9h-208z" fill="#14211f"/>
+      </svg>
+    </div>
+    <p class="parapet" id="napoveda">Zkuste to, sklo se dá umýt</p>
+  </div>
+</section>
+
+<section class="cena" id="cena" aria-labelledby="cena-h">
+  <div class="sekce-hlava">
+    <h2 id="cena-h">Kolik to bude stát u vás</h2>
+    <p>Naklikejte okna přibližně. Přesnou cenu vám řeknu na místě, než začnu.</p>
+  </div>
+  <form class="kalkulacka" id="kalkulacka" data-minimum="{{=minimum}}">
+    <ul class="okna">
+      <li data-plocha="0.54" data-nazev="malé">
+        <span class="tvar" style="--s:.6;--v:.9"></span>
+        <span><label for="o1">Malé okno</label><small>60 × 90 cm, koupelna nebo WC</small></span>
+        <span class="pocet"><button type="button" data-krok="-1" aria-label="Ubrat malé okno">−</button><input id="o1" type="number" inputmode="numeric" min="0" max="99" value="2"><button type="button" data-krok="1" aria-label="Přidat malé okno">+</button></span>
+      </li>
+      <li data-plocha="1.8" data-nazev="běžné">
+        <span class="tvar dvoje" style="--s:1.2;--v:1.5"></span>
+        <span><label for="o2">Běžné okno</label><small>120 × 150 cm</small></span>
+        <span class="pocet"><button type="button" data-krok="-1" aria-label="Ubrat běžné okno">−</button><input id="o2" type="number" inputmode="numeric" min="0" max="99" value="8"><button type="button" data-krok="1" aria-label="Přidat běžné okno">+</button></span>
+      </li>
+      <li data-plocha="1.98" data-nazev="balkonové dveře">
+        <span class="tvar" style="--s:.9;--v:2.2"></span>
+        <span><label for="o3">Balkonové dveře</label><small>90 × 220 cm</small></span>
+        <span class="pocet"><button type="button" data-krok="-1" aria-label="Ubrat balkonové dveře">−</button><input id="o3" type="number" inputmode="numeric" min="0" max="99" value="1"><button type="button" data-krok="1" aria-label="Přidat balkonové dveře">+</button></span>
+      </li>
+      <li data-plocha="6.6" data-nazev="velké prosklení">
+        <span class="tvar dvoje" style="--s:3;--v:2.2"></span>
+        <span><label for="o4">Velké prosklení</label><small>300 × 220 cm, posuvné dveře na terasu</small></span>
+        <span class="pocet"><button type="button" data-krok="-1" aria-label="Ubrat velké prosklení">−</button><input id="o4" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" data-krok="1" aria-label="Přidat velké prosklení">+</button></span>
+      </li>
+    </ul>
+    <div class="vysledek">
+      <fieldset>
+        <legend>Co mám umýt</legend>
+        <label><input type="radio" name="strany" value="z obou stran" data-sazba="{{=cenaObe}}" checked> <span>Z obou stran <b>{{cenaObe}} Kč/m²</b></span></label>
+        <label><input type="radio" name="strany" value="jen zvenku" data-sazba="{{=cenaVenku}}"> <span>Jen zvenku <b>{{cenaVenku}} Kč/m²</b></span></label>
+      </fieldset>
+      <output id="soucet" for="o1 o2 o3 o4"><span id="castka">od {{minimum}} Kč</span><small id="vypocet">Nejmenší zakázka</small></output>
+      <a class="tlacitko" id="domluvit" href="#kontakt">Domluvit změření</a>
+    </div>
+  </form>
+</section>
+
+<section class="cenik" id="cenik" aria-labelledby="cenik-h">
+  <div>
+  <h2 id="cenik-h">Co je v&nbsp;ceně</h2>
+  <p>Plochu počítám jednou, obě strany už jsou v ceně. Nejmenší zakázka je {{minimum}} Kč a cesta po Černošicích je zdarma. Sítě proti hmyzu umyju za {{site}} Kč/m², vnitřní žaluzie za {{zaluzie}} Kč/m².</p>
+  </div>
+  <div class="tabulka">
+  <table>
+    <thead><tr><td></td><th scope="col">Z obou stran</th><th scope="col">Jen zvenku</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sklo zvenku</th><td>ano</td><td>ano</td></tr>
+      <tr><th scope="row">Rámy a venkovní parapety</th><td>ano</td><td>ano</td></tr>
+      <tr><th scope="row">Sklo zevnitř a vnitřní parapety</th><td>ano</td><td class="ne">ne</td></tr>
+      <tr><th scope="row">Potřebuju dovnitř</th><td>ano</td><td>ne</td></tr>
+      <tr class="sazby"><th scope="row">Cena za m² okna i s rámem</th><td>{{cenaObe}} Kč</td><td>{{cenaVenku}} Kč</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="postup" id="postup" aria-labelledby="postup-h">
+  <h2 id="postup-h">Jak to probíhá</h2>
+  <ol>
+    <li><h3>Necháte kontakt</h3><p>Stačí jméno, telefon a ulice.</p></li>
+    <li><h3>Zavolám vám</h3><p>Domluvíme den. Jezdím hlavně v sobotu a v neděli.</p></li>
+    <li><h3>Změřím a řeknu cenu</h3><p>Když vám nesedne, nic neplatíte a nic nemyju.</p></li>
+    <li><h3>Umyju a projdeme to</h3><p>Okna si spolu zkontrolujeme. Platíte až potom, hotově, převodem nebo QR kódem.</p></li>
+  </ol>
+</section>
+
+<section class="terasy" id="terasy" aria-labelledby="terasy-h">
+  <div>
+    <h2 id="terasy-h">Od jara umyju i terasu</h2>
+    <p>Dlažbu a kamennou terasu vyčistím tlakovou vodou. Nejlíp vyjde spolu s okny, pak u terasy neplatí nejmenší zakázka.</p>
+  </div>
+  <dl>
+    <div><dt>Běžná špína</dt><dd>{{terasa}} Kč/m²</dd></div>
+    <div><dt>Mech a staré nánosy</dt><dd>{{terasaMech}} Kč/m²</dd></div>
+    <div><dt>Jen terasa, bez oken</dt><dd>nejméně {{terasaMinimum}} Kč</dd></div>
+  </dl>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-h">
+  <div class="kdo">
+    <h2 id="kontakt-h">Domluvte si změření</h2>
+    <p>Změření je zdarma a k ničemu vás nezavazuje. Ozvu se vám telefonem.</p>
+    <div class="osoba">
+      <div class="fotka"><mark class="chybi">[fotka]</mark></div>
+      <p>Jmenuju se {{jmeno}} a okna myju osobně, nikoho cizího neposílám. Po Černošicích jezdím na kole a místo žebříku mám dlouhou teleskopickou tyč.</p>
+    </div>
+    <p class="volat">Radši zavoláte? <a href="tel:{{=telefonOdkaz}}">{{telefon}}</a></p>
+  </div>
+  <form id="poptavka" action="/api/poptavka" method="post">
+    <p class="odhad" id="odhad" hidden></p>
+    <input type="hidden" name="odhad" id="odhad-pole">
+    <div class="pole"><label for="jmeno">Jméno</label><input id="jmeno" name="jmeno" autocomplete="name" required maxlength="80" aria-describedby="jmeno-chyba"><small class="hlaska" id="jmeno-chyba">Napište prosím jméno.</small></div>
+    <div class="pole"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required maxlength="30" pattern="(\D*\d){9,}\D*" title="Aspoň 9 číslic" aria-describedby="telefon-chyba"><small class="hlaska" id="telefon-chyba">Telefon má mít aspoň 9 číslic.</small></div>
+    <div class="pole"><label for="ulice">Ulice a číslo v&nbsp;Černošicích</label><input id="ulice" name="ulice" autocomplete="street-address" required maxlength="120" aria-describedby="ulice-chyba"><small class="hlaska" id="ulice-chyba">Napište prosím ulici.</small></div>
+    <div class="pole"><label for="sluzba">Co potřebujete</label>
+      <select id="sluzba" name="sluzba"><option>Okna z obou stran</option><option>Okna jen zvenku</option><option>Terasa nebo dlažba</option><option>Okna i terasa</option></select></div>
+    <div class="pole siroke"><label for="poznamka">Poznámka <small>nepovinné</small></label><textarea id="poznamka" name="poznamka" rows="3" maxlength="1000"></textarea></div>
+    <div class="past" aria-hidden="true"><label>Nevyplňujte <input name="web" tabindex="-1" autocomplete="off"></label></div>
+    <div class="odeslat siroke">
+      <button class="tlacitko">Domluvit změření</button>
+      <p><small>Údaje použiju jen k domluvě. <a href="ochrana-udaju">Ochrana údajů</a></small></p>
+    </div>
+    <p class="stav siroke" id="stav" role="status"></p>
+    <noscript><p class="siroke">Formulář potřebuje JavaScript. Zavolejte mi prosím na {{telefon}}.</p></noscript>
+  </form>
+</section>
+
+<section class="otazky" id="otazky" aria-labelledby="otazky-h">
+  <h2 id="otazky-h">Na co se lidé ptají</h2>
+  <div>
+    <details><summary>Musím být doma?</summary><p>Když myju z obou stran, ano. U mytí jen zvenku stačí, když se dostanu k oknům a k vodě a cenu si předem potvrdíme po telefonu.</p></details>
+    <details><summary>Co když bude pršet nebo mrznout?</summary><p>Domluvíme jiný den. Venku myju jen nad nulou, jinak voda na skle zamrzá. Když chcete, umyju zatím vnitřek a venek dodělám později.</p></details>
+    <details><summary>Dosáhnete na okna v patře?</summary><p>Na běžné okno v prvním patře ano, myju ho ze země tyčí. Na střechu nelezu a z oken se nevykláním. Jestli na některé okno nedosáhnu, řeknu vám to při měření a do ceny ho nepočítám.</p></details>
+    <details><summary>Co si mám připravit?</summary><p>Stačí odklidit věci z parapetů a mít přístup k vodě. Stěrky, utěrky a mycí prostředek mám s sebou.</p></details>
+    <details><summary>Co když se něco poškodí?</summary><p>Před mytím okna projdeme a vyfotím škrábance, které už na nich jsou. Když něco poškodím já, škodu vám nahradím.</p></details>
+    <details><summary>Myjete i okna po stavbě nebo malování?</summary><p>Po stavbě zatím ne. Zaschlá malta se musí škrábat a sklo se tím snadno poškodí. Pár kapek barvy po malování zvládnu, napište to do poznámky.</p></details>
+    <details><summary>Jezdíte i mimo Černošice?</summary><p>Zatím hlavně po Černošicích, protože jezdím na kole. Když jste kousek vedle, napište a domluvíme se.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="paticka">
+  <p><strong>Mytí oken Černošice</strong><br>{{jmeno}}, IČO {{ico}}<br>{{sidlo}}</p>
+  <p><a href="tel:{{=telefonOdkaz}}">{{telefon}}</a><br><a href="mailto:{{=email}}">{{email}}</a></p>
+  <p><a href="ochrana-udaju">Ochrana osobních údajů</a></p>
+</footer>
+</body>
+</html>
