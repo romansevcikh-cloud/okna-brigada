@@ -175,8 +175,8 @@ Při vlastní kontrole se našlo ještě, že `3d/vse.sh` přišel při úpravá
 
 Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. Údaje, které může dodat jen majitel (jméno, telefon, fotka a podobně), vypisoval zvlášť bez srážky.
 
-| Oblast | 1. kolo | 2. kolo | 3. kolo | 4. kolo |
-| --- | --- | --- | --- | --- |
+| Oblast | 1. kolo | 2. kolo | 3. kolo |
+| --- | --- | --- | --- |
 | Vzhled a originalita | 84 | 93 | 97 |
 | Konverze a srozumitelnost | 80 | 95 | 97 |
 | Čeština | 87 | 96 | 98 |
