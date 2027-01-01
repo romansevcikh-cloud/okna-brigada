@@ -150,11 +150,8 @@ function zbyva() {
   return spina / bodu;
 }
 
-let kontrolaV = 0;
-function zkontroluj(cas) {
-  if (cas - kontrolaV < 150) return;
-  kontrolaV = cas;
-  if (zbyva() > HOTOVO) return;
+function zkontroluj() {
+  if (sklo.classList.contains('cisto') || zbyva() > HOTOVO) return;
   sklo.classList.add('cisto');
   napoveda.textContent = 'Čisto. Teď ta vaše.';
 }
@@ -173,23 +170,32 @@ function prevezmi() {
   prevzato = true;
   minule = null;
   domyjLeve();
-  // Stěrka ke kurzoru doklouže, neskočí.
   sterka.classList.remove('zvednuta');
-  sterka.classList.add('prebira');
   sklo.classList.add('prevzato');
+}
+
+// Na začátku každého tahu stěrka ke kurzoru doklouže, neskočí.
+function doklouzni() {
+  sterka.classList.add('prebira');
   setTimeout(() => sterka.classList.remove('prebira'), 160);
 }
 
-function zvedni() {
-  minule = null;
-  zacatek = null;
+let kontrolaV = 0; // počítat pěnu při každém pohybu by bylo zbytečně pomalé
+function misto(e) {
+  const r = platno.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
 }
-sklo.addEventListener('pointerenter', zvedni);
-sklo.addEventListener('pointerleave', zvedni);
+sklo.addEventListener('pointerenter', (e) => {
+  zacatek = misto(e);
+  if (prevzato) doklouzni();
+});
+sklo.addEventListener('pointerleave', () => {
+  minule = null;
+  if (prevzato) zkontroluj(); // konec rychlého tahu, na dotyku i zvednutí prstu
+});
 sklo.addEventListener('pointermove', (e) => {
   if (sklo.classList.contains('cisto')) return;
-  const r = platno.getBoundingClientRect();
-  const [x, y] = [e.clientX - r.left, e.clientY - r.top];
+  const { x, y } = misto(e);
   zacatek ??= { x, y };
   const [dx, dy] = [x - zacatek.x, y - zacatek.y];
   if (!prevzato) {
@@ -197,19 +203,23 @@ sklo.addEventListener('pointermove', (e) => {
     const chce = dotyk ? Math.abs(dx) >= ROZBEH && Math.abs(dx) > Math.abs(dy) : x > KRIDLA[1][0] * sirka;
     if (!chce) return;
     prevezmi();
+    doklouzni();
     if (!dotyk) zacatek = { x, y };
   }
   if (!minule) {
     umisti(x, y);
     if (Math.hypot(dx, dy) < ROZBEH) return;
-    if (dotyk) natoc(dx, dy);
+    natoc(dx, dy);
     setri(zacatek.x, zacatek.y);
   }
   const krok = Math.hypot(x - minule.x, y - minule.y);
   if (krok >= 1) natoc(x - minule.x, y - minule.y, Math.min(1, krok / 60));
   setri(x, y);
   umisti(x, y);
-  zkontroluj(e.timeStamp);
+  if (e.timeStamp - kontrolaV > 150) {
+    kontrolaV = e.timeStamp;
+    zkontroluj();
+  }
 });
 
 // Při změně velikosti se umytá místa jen přenesou do nových rozměrů.

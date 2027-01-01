@@ -6,7 +6,7 @@ Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísn�
 | --- | --- | --- | --- |
 | Backend | 70 | 91 | 93 |
 | SEO a prodej | 86 | 94 | 98 |
-| Vzhled | 71 | 90 | |
+| Vzhled | 71 | 90 | 94 |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -148,6 +148,16 @@ Všechny opravené, čtyři z nich až napodruhé (body 2, 5, 6 a 7 v 2. kole).
 8. Stín stěrky se točil s ní. Opraveno.
 9. Jméno a tyč se opakovaly skoro stejnými slovy. Přepsáno.
 10. Seznam znaků AI měl jednu zastaralou větu. Opraveno.
+
+## Vzhled, 3. kolo, 7 výtek
+
+1. Okno bylo umyté, ale „Čisto“ nepřišlo. Opraveno, zkontroluje se i po zvednutí prstu.
+2. Při návratu na okno stěrka zase skočila. Opraveno.
+3. Velká prosklení zmenšila celý dům a nacpala okna doleva. Opraveno.
+4. Tah myší zleva začínal klínem. Opraveno.
+5. Kytka v úvodním okně vypadala jako duch, listy procházely sklem. Opraveno v modelu.
+6. Obrázek pro sdílení měl starý zlom nadpisu. Opraveno.
+7. Omezený pohyb nevypnul doklouznutí stěrky. Opraveno.
 
 # Základní verze
 

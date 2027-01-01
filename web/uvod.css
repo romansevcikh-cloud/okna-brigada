@@ -253,6 +253,7 @@ main > .uvod {
     animation: none;
   }
   .sterka,
+  .sterka.prebira,
   .sklo canvas {
     transition: none;
   }
