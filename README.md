@@ -42,7 +42,7 @@ EMAIL_KOMU=tvuj@email.cz
 - `src/worker.js` příjem poptávky, `src/poptavka.js` kontrola polí a text e-mailu, `src/resend.js` odeslání, `src/rozsah.js` posílá film po částech, jinak ho Safari nepřehraje
 - `web/poptavka.js` formulář, `web/odeslani.js` jeho odeslání, `web/telefon.js` kontrola telefonu (používá ji i server)
 - `web/zobrazeni.js` spustí animaci, až když je vidět
-- `src/paticka.html` kontakty a řešení sporů v patičce všech stránek
+- `src/paticka.html` kontakty a řešení sporů v patičce všech stránek, vkládá je `src/stranka.js`
 - `src/udaje.js` doplnění údajů do stránek, `src/typografie.mjs` pevné mezery
 - `build.mjs` sestaví web do `dist/`, `nahled.mjs` z něj udělá náhled
 - `wrangler.jsonc` nastavení Cloudflare

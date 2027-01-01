@@ -7,10 +7,11 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { zprava } from '../src/poptavka.js';
 import { fixHtml } from '../src/typografie.mjs';
+import { nactiStranku } from '../src/stranka.js';
 import { UKAZKA, chybejici, dopln } from '../src/udaje.js';
 
 const udaje = JSON.parse(readFileSync('udaje.json', 'utf8'));
-const html = readFileSync('web/index.html', 'utf8');
+const html = nactiStranku('index.html');
 const plne = { ...udaje, domena: 'okna.cz', jmeno: 'A', telefon: '777 123 456', email: 'a@b.cz', ico: '12345678', ulice: 'C 1', psc: '252 28', obec: 'D', odezva: 'do zítřka', slibyPotvrzene: true };
 
 test('chybějící údaj se vyznačí a web se neindexuje, úplný ano', () => {
