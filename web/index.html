@@ -13,7 +13,7 @@
 <meta property="og:title" content="Umyju vám okna v Černošicích, i o víkendu">
 <meta property="og:description" content="Přijedu, změřím a řeknu cenu. Myju, až když souhlasíte. Z obou stran {{=cenaObe}} Kč/m².">
 <meta property="og:url" content="{{=web}}/">
-<meta property="og:image" content="{{=web}}/og.png">
+<meta property="og:image" content="{{=web}}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Stěrka stírá pěnu z okna, za sklem jsou kopce a domy. Nápis Umyju vám okna v Černošicích.">
@@ -30,7 +30,7 @@
   "name": "{{=nazev}}",
   "description": "Mytí oken v domech, bytech a provozovnách v Černošicích, včetně rámů a parapetů.",
   "url": "{{=web}}/",
-  "image": "{{=web}}/og.png",
+  "image": "{{=web}}/og.jpg",
   "telephone": "{{=telefon}}",
   "email": "{{=email}}",
   "address": { "@type": "PostalAddress", "addressLocality": "Černošice", "postalCode": "252 28", "addressRegion": "Středočeský kraj", "addressCountry": "CZ" },
@@ -164,7 +164,13 @@
       <p class="vstup">Dovnitř nemusím.</p>
     </div>
   </div>
-  <p class="podnadpis">Měřím celé okno i s rámem a plochu počítám jednou, i když myju obě strany. Nejmenší zakázka je {{minimum}} Kč, cesta po Černošicích je zdarma. Sítě proti hmyzu umyju za {{site}} Kč/m² a vnitřní žaluzie za {{zaluzie}} Kč/m².</p>
+  <p class="podnadpis">Měřím celé okno i s rámem a plochu počítám jednou, i když myju obě strany.</p>
+  <dl>
+    <div><dt>Nejmenší zakázka</dt><dd>{{minimum}} Kč</dd></div>
+    <div><dt>Cesta po Černošicích</dt><dd>zdarma</dd></div>
+    <div><dt>Sítě proti hmyzu</dt><dd>{{site}} Kč/m²</dd></div>
+    <div><dt>Vnitřní žaluzie</dt><dd>{{zaluzie}} Kč/m²</dd></div>
+  </dl>
 </section>
 
 <section class="postup" id="postup" aria-labelledby="postup-h">
@@ -185,7 +191,8 @@
   <dl>
     <div><dt>Běžná špína</dt><dd>{{terasa}} Kč/m²</dd></div>
     <div><dt>Mech a staré nánosy</dt><dd>{{terasaMech}} Kč/m²</dd></div>
-    <div><dt>Nejmenší zakázka bez oken</dt><dd>{{terasaMinimum}} Kč</dd></div>
+    <div><dt>Jen terasa, bez oken</dt><dd>nejméně {{terasaMinimum}} Kč</dd></div>
+    <div><dt>Spolu s okny</dt><dd>bez minima za terasu</dd></div>
   </dl>
 </section>
 

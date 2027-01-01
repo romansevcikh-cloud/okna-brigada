@@ -25,6 +25,7 @@ function ukaz() {
   const castka = `asi ${kc(Math.max(cena, minimum))}`;
   const m2 = `${plocha.toLocaleString('cs-CZ', { maximumFractionDigits: 1 })} m²`;
   $('castka').textContent = plocha ? castka : 'Přidejte okno';
+  $('vypocet').classList.toggle('minimum', cena < minimum);
   if (!plocha) $('vypocet').textContent = 'Stačí přibližný počet.';
   else if (cena < minimum) $('vypocet').textContent = `Vychází ${m2}, nejmenší zakázka je ${kc(minimum)}.`;
   else $('vypocet').textContent = `${m2} krát ${strany.dataset.sazba} Kč, zaokrouhleno`;
