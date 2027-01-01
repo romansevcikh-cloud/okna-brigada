@@ -1,10 +1,7 @@
 // Obsah poptávky: kontrola polí z formuláře a e-mail, který z nich vznikne.
-const POLE = { jmeno: 80, telefon: 30, ulice: 120, sluzba: 60, odhad: 250, poznamka: 1000 };
+import { telefonOk } from '../web/telefon.js';
 
-// České číslo má přesně 9 číslic, s předvolbou i bez ní. Cizí musí začínat předvolbou.
-// Stejný výraz je v atributu pattern ve formuláři, shodu hlídá test.
-export const TELEFON = String.raw`((\+|00)?\s*420[\s\-.\/]*)?(\d[\s\-.\/]*){9}|(\+|00)(?!\s*420)(\s*[\s\-.\/\(\)]*\d){8,15}`;
-const telefonRe = new RegExp(`^(?:${TELEFON})$`, 'v');
+const POLE = { jmeno: 80, telefon: 30, ulice: 120, sluzba: 60, odhad: 250, poznamka: 1000 };
 
 export function zkontroluj(form) {
   const data = {};
@@ -14,7 +11,7 @@ export function zkontroluj(form) {
     data[pole] = typeof v === 'string' ? v.replaceAll('\r\n', '\n').trim().slice(0, max) : '';
   }
   if (!data.jmeno) return { chyba: 'Napište prosím jméno.' };
-  if (!telefonRe.test(data.telefon)) return { chyba: 'Zkontrolujte prosím telefon, má mít 9 číslic.' };
+  if (!telefonOk(data.telefon)) return { chyba: 'Zkontrolujte prosím telefon. České číslo má 9 číslic, cizí začíná předvolbou s +.' };
   if (!data.ulice) return { chyba: 'Napište prosím ulici.' };
   // Skryté pole vyplní robot, ale občas i správce hesel. Poptávka se proto nezahodí, jen se označí.
   data.moznaRobot = Boolean(form.get('past'));

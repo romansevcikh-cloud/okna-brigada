@@ -179,11 +179,6 @@ h1 {
     display: none;
   }
 }
-@media (max-width: 60rem) {
-  .jen-sirka {
-    display: none;
-  }
-}
 @media (min-aspect-ratio: 1/1) {
   h1 {
     font-size: clamp(2.7rem, 6.2cqw, 6rem);

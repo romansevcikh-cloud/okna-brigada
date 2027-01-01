@@ -19,8 +19,8 @@ obloha(40,-38,.40,.56,5.2,.6)
 # pěna: rovina těsně před sklem, průhlednost řídí obrázek s umytými pruhy
 RES=(480,400); maska=np.ones((RES[1],RES[0]),np.float32)
 im=D.images.new('maska',*RES,float_buffer=False); im.colorspace_settings.name='Non-Color'
-pm=mat('pena',(.74,.78,.74),.6); u=U(pm); uv=u.souradnice('UV'); mk=u.n('TexImage',{'Vector':uv},image=im).outputs['Color']
-k=u.souradnice(); fl=u.rampa(u.sum(9,7,k),[(.25,(.5,)*3),(.7,(1,)*3)]); vo=u.n('TexVoronoi',{'Vector':k,'Scale':95}).outputs['Distance']
+pm=mat('pena',(.90,.93,.90),.6); u=U(pm); uv=u.souradnice('UV'); mk=u.n('TexImage',{'Vector':uv},image=im).outputs['Color']
+k=u.souradnice(); fl=u.rampa(u.sum(9,7,k),[(.25,(.62,)*3),(.7,(1,)*3)]); vo=u.n('TexVoronoi',{'Vector':k,'Scale':95}).outputs['Distance']
 bub=u.rampa(vo,[(.1,(1,1,1)),(.45,(.72,.72,.72))]); al=u.n('Math',{0:u.n('Math',{0:fl,1:bub},operation='MULTIPLY').outputs[0],1:mk},operation='MULTIPLY').outputs[0]
 u.l(al,u.b.inputs['Alpha']); u.l(u.hrbol(vo,.5,.004),u.b.inputs['Normal'])
 for g in skla:
@@ -66,9 +66,31 @@ def nastav(t):
     a1=cel*.36; a2=cel*.70; rez=((kloub+sm*a2,cel-a2),(kloub+sm*(a1-.05),a2-a1+.1),(kloub,a1+.02)); q=(-sm).to_track_quat('Z','Y') 
     for o,(p,d) in zip(dily,((R,cel-a2),(kloub+sm*(a2+.05),a2-a1+.05),(kloub+sm*(a1+.05),a1+.05))): o.location=p; o.rotation_mode='QUATERNION'; o.rotation_quaternion=q; o.scale=(1,1,d)
     for o,p in zip(spoj,(a2,a1)): o.location=kloub+sm*(p+.035); o.rotation_mode='QUATERNION'; o.rotation_quaternion=q
-    f=t/DELKA; c=cam; o=Vector((2.05-.35*f,-4.15+.1*f,2.25+.15*f)); c.location=o; c.rotation_euler=(o-Vector((.12,0,3.95))).to_track_quat('Z','Y').to_euler()
 cam=kamera((2,-4,2.2),(0,0,4),38)
 print('DELKA %.2f s, snimku %d'%(DELKA,int(DELKA*24)))
-os.makedirs(ven,exist_ok=True)
+# Kamera stojí, takže se v každém snímku kreslí jen výřez, ve kterém se něco hýbe. Zbytek zůstává z předchozího snímku.
+# Jemný nájezd kamery dodá až skript najezd.py.
+from PIL import Image, ImageFilter
+from bpy_extras.object_utils import world_to_camera_view as w2c
+o_=Vector((1.88,-4.1,2.32)); cam.location=o_; cam.rotation_euler=(o_-Vector((.12,0,3.95))).to_track_quat('Z','Y').to_euler()
+e,a=math.radians(40),math.radians(-38); slunce=Vector((math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e)))
+def vyrez():
+    """Část obrazu, kde je okno, stěrka, tyč a jejich stín na zdi."""
+    bpy.context.view_layer.update(); b3=[Vector((x,0,z)) for x in OK[:2] for z in OK[2:]]; hl=[o.matrix_world@Vector(q) for o in st.children for q in o.bound_box]
+    R=Vector((st.location.x*.35+.25,-2.5,-.3)); K_=st.matrix_world@Vector((0,-.045,-.075)); hl+=[K_.lerp(R,i/60) for i in range(61)]
+    for b in hl: b3.append(b); b3.append(b-slunce*(b.y/slunce.y))
+    u_=[w2c(s,cam,b) for b in b3]; u_=[q for q in u_ if q.z>.3 and -.05<q.x<1.05 and -.05<q.y<1.05]
+    o=.03; return [max(0,min(q.x for q in u_)-o),min(1,max(q.x for q in u_)+o),max(0,min(q.y for q in u_)-o),min(1,max(q.y for q in u_)+o)]
+os.makedirs(ven,exist_ok=True); s.render.use_crop_to_border=True; obraz=None; minuly=None
 for f in range(od,do,krok):
-    nastav(f/24); umyj(f/24); s.cycles.seed=f; uloz(f'{ven}/{f:04d}.png')
+    nastav(f/24); umyj(f/24); s.cycles.seed=f; s.cycles.samples=vz if obraz else vz*4; v=vyrez(); r=s.render
+    u_=v if minuly is None else [min(v[0],minuly[0]),max(v[1],minuly[1]),min(v[2],minuly[2]),max(v[3],minuly[3])]; minuly=v
+    if obraz is None: u_=[0,1,0,1]
+    r.use_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=u_
+    uloz('/tmp/vyrez.png'); k=Image.open('/tmp/vyrez.png').convert('RGB')
+    if obraz is None: obraz=k
+    else: # okraj výřezu se prolne, aby nebyl vidět šev
+        m_=Image.new('L',k.size,0); m_.paste(255,(14,14 if u_[3]<1 else 0,k.width-14,k.height)); m_=m_.filter(ImageFilter.BoxBlur(12))
+        m_.paste(255,(14,k.height-26,k.width-14,k.height)) if u_[2]==0 else None
+        obraz.paste(k,(int(u_[0]*W+.5),H-int(u_[3]*H+.5)),m_)
+    obraz.save(f'{ven}/{f:04d}.png'); print('SNIMEK',f,['%.2f'%q for q in u_],k.size,flush=True)

@@ -16,5 +16,6 @@
   "zaluzie": 60,
   "terasa": 80,
   "terasaMech": 120,
-  "terasaMinimum": 1500
+  "terasaMinimum": 1500,
+  "slibyPotvrzene": false
 }

@@ -2,10 +2,11 @@
 
 Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísnější kritiky. Každý ho vrací, dokud neřekne „hotovo na 100 %“. Údaje, které může dodat jen majitel, se nepočítají.
 
-| Kritik | 1. kolo |
-| --- | --- |
-| Backend | 70 |
-| SEO a prodej | 86 |
+| Kritik | 1. kolo | 2. kolo |
+| --- | --- | --- |
+| Backend | 70 | 91 |
+| SEO a prodej | 86 | 94 |
+| Vzhled | 71 | |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -32,6 +33,22 @@ Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísn�
 21. Chyběla hlavička `Allow`. Doplněno.
 22. Chybělo `$schema`. Doplněno.
 
+## Backend, 2. kolo, 11 výtek
+
+Původních 22 potvrdil jako opravené, pět z nich jen zčásti (body 1 až 4 a 10 níž).
+
+1. „Zkusit znovu“ bez JavaScriptu zahodilo vyplněný formulář. Opraveno, stránka radí tlačítko Zpět.
+2. Kontrola telefonu odmítla správné zápisy a pustila neúplné číslo. Přepsaná na počítání číslic, společná pro stránku i server.
+3. Testy nehlídaly místa, kde by se poptávka ztratila. Doplněné, i pro skript formuláře.
+4. Testy by na Windows nejspíš spadly na právech. Opraveno, na Windows neověřeno.
+5. Velký požadavek se nejdřív celý načetl. Opraveno, čte se po kouscích a včas přestane.
+6. Otevřená adresa `/api/poptavka` tvrdila, že poptávka neodešla. Opraveno.
+7. Sestavení pustilo překlep v doméně, telefonu a e-mailu. Opraveno.
+8. Cena v úvodu mohla vyjít pod nejmenší zakázkou. Opraveno.
+9. Kontrola souborů neviděla `.jpeg`, `.png` a velká písmena. Opraveno.
+10. Pomalý Resend mohl zákazníkovi ukázat chybu, i když e-mail odešel. Opraveno, čeká tři vteřiny.
+11. Návod neřekl, co odpovědět při zakládání Workeru. Doplněno.
+
 ## SEO a prodej, 1. kolo, 19 výtek
 
 1. Na mobilu nedržela cena dole na obrazovce. Opraveno.
@@ -50,6 +67,22 @@ Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísn�
 17. Stránka 404 neměla kontakt. Doplněno.
 18. Telefon v patičce se špatně trefoval prstem. Opraveno.
 19. Bez JavaScriptu kalkulačka nic neříkala. Doplněno.
+
+## SEO a prodej, 2. kolo, 11 výtek
+
+1. Na běžném mobilu nebylo po „Spočítat cenu“ vidět, co naklikat. Opraveno.
+2. Na mobilu chyběl v úvodu odkaz na kontakt. Opraveno.
+3. „Víkend bez příplatku“ sliboval jen popis pro vyhledávač. Opraveno, je v úvodu.
+4. Kdo přijede, se zákazník dozvěděl až za formulářem. Opraveno, jméno je v úvodu a na mobilu před formulářem.
+5. Šmouhy a škody počítaly jen s tím, že je zákazník doma. Doplněno.
+6. Dny pro terasu se četly jako pracovní doba. Přepsáno.
+7. Popis pro Facebook neměl cenu celého domu. Opraveno.
+8. Cena v úvodu neřekla, že je z obou stran. Opraveno.
+9. Částka na mobilu vypadala jako „1750“. Opraveno.
+10. Po odeslání zůstalo nad poděkováním „Kam mám přijet?“. Opraveno.
+11. Povinná „ulice v Černošicích“ odrazovala lidi z okolí. Opraveno.
+
+Sliby, které musí potvrdit majitel, teď hlídá `slibyPotvrzene` v `udaje.json`: bez něj web nejde nasadit.
 
 # Základní verze
 

@@ -21,8 +21,9 @@ DL=dl('dlazba',(.47,.43,.36),stav); g=random.Random(4)
 for r in range(13):
     for i in range(-7,8):
         x=i*.606+(.303 if r%2 else 0); y=-r*.406
-        if x<-3.75 or x+.6>4.0: continue
-        h=g.uniform(-.002,.002); kvadr((x,y-.4,-.04+h),(x+.6,y,h),DL,.005)
+        xa,xb=max(x,-3.75),min(x+.6,4.0) # krajní dlaždice jsou přiříznuté
+        if xb-xa<.05: continue
+        h=g.uniform(-.002,.002); kvadr((xa,y-.4,-.04+h),(xb,y,h),DL,.005)
 spa=mat('spara',(.030,.045,.015) if stav else (.34,.31,.26),.95); kvadr((-3.75,-5.3,-.06),(4,0.0,-.012),spa,0)
 if stav: # mech ve spárách
     n=26000; q=np.random.default_rng(9); rr=q.integers(0,13,n); ho=q.random(n)<.6

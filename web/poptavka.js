@@ -1,4 +1,7 @@
 // Poptávka: zkontroluje formulář, odešle ho na /api/poptavka a ukáže výsledek.
+import { odesliPoptavku } from './odeslani.js';
+import { telefonOk } from './telefon.js';
+
 const form = document.getElementById('poptavka');
 const tlacitko = form.querySelector('button');
 const hotovo = document.getElementById('hotovo');
@@ -6,21 +9,9 @@ const chyba = document.getElementById('chyba');
 
 form.noValidate = true; // chyby vypisuje stránka sama, bez skriptu je hlídá prohlížeč
 
-const oznac = (pole) => pole.setAttribute('aria-invalid', String(!pole.validity.valid));
-
-// Vrátí text chyby, nebo prázdný text, když poptávka odešla.
-async function odesli() {
-  try {
-    const res = await fetch(form.action, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: new FormData(form),
-    });
-    const telo = await res.json();
-    return telo.ok ? '' : telo.chyba;
-  } catch {
-    return 'Poptávku se nepodařilo odeslat.';
-  }
+function oznac(pole) {
+  if (pole.name === 'telefon') pole.setCustomValidity(telefonOk(pole.value) ? '' : 'neúplné číslo');
+  pole.setAttribute('aria-invalid', String(!pole.validity.valid));
 }
 
 form.addEventListener('submit', async (e) => {
@@ -39,7 +30,7 @@ form.addEventListener('submit', async (e) => {
   chyba.hidden = true;
   tlacitko.disabled = true;
   tlacitko.textContent = 'Odesílám…';
-  const text = await odesli();
+  const text = await odesliPoptavku(form.action, new FormData(form));
   tlacitko.disabled = false;
   tlacitko.textContent = 'Domluvit termín';
 
@@ -49,6 +40,7 @@ form.addEventListener('submit', async (e) => {
     tlacitko.focus({ preventScroll: true }); // vypnuté tlačítko o fokus přišlo
   } else {
     form.hidden = true;
+    document.getElementById('kontakt-hlava').hidden = true;
     hotovo.hidden = false;
     hotovo.focus({ preventScroll: true });
     hotovo.scrollIntoView({ block: 'center' });

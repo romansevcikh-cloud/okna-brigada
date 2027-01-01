@@ -224,7 +224,7 @@ def pokoj(x0, x1, z0, z1, hl=3.2, zaves=True, sila=60, zed=(.70,.74,.70)):
     svetlo(((x0+x1)/2,y0+1.3,n+2.6),((x0+x1)/2,y0+2.2,n),sila,1.6,(1,.93,.84))
     if zaves:
         l = mat('latka',(.86,.85,.81),.95); u=U(l); tr=u.n('BsdfTranslucent',{'Color':(.9,.88,.82,1)}).outputs[0]; u.l(u.n('MixShader',{0:.5,1:u.b.outputs[0],2:tr}).outputs[0],[n for n in u.t.nodes if n.type=='OUTPUT_MATERIAL'][0].inputs[0])
-        for strana,(a,b) in enumerate(((x0-.18,x0+(x1-x0)*.17),(x1-(x1-x0)*.17,x1+.18))):
+        for strana,(a,b) in enumerate(((x0-.18,x0+(x1-x0)*.17),(x1-(x1-x0)*.17,x1+.18))[:1 if zaves=='vlevo' else 2]):
             N=260; V=[];F=[]
             for i in range(N+1):
                 t=i/N; x=a+(b-a)*t; yy=.46+.035*math.sin(t*math.pi*2*6.5+strana)+.012*math.sin(t*41+1)
@@ -251,7 +251,7 @@ def travnik(x0,x1,y0,y1,z,kusu,sem=5,v=.07):
 def strecha(x0,x1,y0,z0,hloubka,sklon,m,sir=.3,del_=.34):
     """Jedna střešní rovina z tašek: okap v (y0,z0), stoupá dozadu (+y)."""
     c,s=math.cos(math.radians(sklon)),math.sin(math.radians(sklon)); g=np.random.default_rng(2); V=[];F=[]; N=10
-    rad=int(hloubka/c/del_)+1; sl=int((x1-x0)/sir)+1
+    rad=int(hloubka/c/del_)+1; sl=round((x1-x0)/sir)
     for r in range(rad):
         for i in range(sl):
             b=len(V); j=g.uniform(-.006,.006); x=x0+i*sir

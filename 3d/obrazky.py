@@ -1,12 +1,15 @@
 # Z renderů ve složce r/ udělá obrázky pro web. Chybějící rendery přeskočí.
 import os, sys, numpy as np
 from PIL import Image, ImageFilter, ImageOps
+from ton import tep
 R,W='r/',sys.argv[1]+'/'; os.makedirs(W,exist_ok=True)
 ma=lambda *f: all(os.path.exists(R+x) for x in f)
 def uloz(im,jm,q=80): im.save(W+jm+'.webp',quality=q,method=6); print(jm,im.size,os.path.getsize(W+jm+'.webp')//1024,'kB')
-# sluneční tón a víc světla, ať je omítka bílá a ne šedá
-def tep(im): a=np.asarray(im).astype(np.float32)/255; a=a*np.array([1.065,1.05,1.02]); return Image.fromarray((np.clip(np.where(a>.9,.9+(a-.9)*.7,a),0,1)*255).astype('uint8'))
-for a,b,q in (('uvod-s0','uvod-sirka',80),('uvod-v0','uvod-vyska',78),('venku','venku',78),('uvnitr','uvnitr',78),('terasa-spina','terasa-spina',74),('terasa-cista','terasa-cista',74)):
+# Jemné zrno, aby komprese neudělala na hladké omítce čtverce.
+def zrno(im): a=np.asarray(im).astype(np.float32); g=np.random.default_rng(1).normal(0,1.6,a.shape[:2])[...,None]; return Image.fromarray((a+g).clip(0,255).astype('uint8'))
+for a,b in (('uvod-s0','uvod-sirka'),('uvod-v0','uvod-vyska')):
+    if ma(a+'.png'): uloz(zrno(tep(Image.open(R+a+'.png').convert('RGB'))),b,80)
+for a,b,q in (('venku','venku',78),('uvnitr','uvnitr',78),('terasa-spina','terasa-spina',74),('terasa-cista','terasa-cista',74)):
     if ma(a+'.png'): uloz(tep(Image.open(R+a+'.png').convert('RGB')),b,q)
 if ma('dum.png'): d=Image.open(R+'dum.png'); q=tep(d.convert('RGB')); q.putalpha(d.getchannel('A')); uloz(q,'dum',80)
 if ma('sterka.png'): uloz(Image.open(R+'sterka.png'),'sterka',88)

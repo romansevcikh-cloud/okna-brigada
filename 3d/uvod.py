@@ -6,7 +6,7 @@ s = nova(W,H,vz,.72); M = materialy()
 x0,x1,z0,z1 = .2,2.45,.72,2.46
 stena(-8,8,-1,6,[(x0,x1,z0,z1)],.34,M['omitka'])
 skla = okno(x0,x1,z0,z1,M); parapet(x0,x1,z0,M)
-pokoj(x0,x1,z0,z1,3.2,True,20,(.33,.40,.37))
+pokoj(x0,x1,z0,z1,3.2,'vlevo',20,(.33,.40,.37))
 # kytka a knihy na vnitřním parapetu
 kvadr((x0-.05,.2,z0-.04),(x1+.05,.52,z0+.0),M['ram'],.006)
 hl = mat('hlina',(.55,.24,.13),.8); valec((2.02,.33,z0),(2.02,.33,z0+.15),.062,hl,.085)
@@ -14,7 +14,8 @@ L = listi_mat(); K=kura(); strom(2.02,.33,z0+.13,.42,.20,520,L,K,7,.12)
 for i,(b,v,t) in enumerate((((.02,.16,.14),.23,.035),((.62,.33,.10),.20,.028),((.75,.74,.70),.24,.03))): kvadr((.62+i*.04,.27,z0),(.62+i*.04+t,.44,z0+v),mat(f'kn{i}',b,.7),.003)
 # strom a keře za zády kamery: vrhají stín na zeď a zrcadlí se ve skle
 kvadr((.5,3.44,1.35),(1.3,3.49,2.25),mat('ramek',(.02,.02,.02),.4),.004); kvadr((.55,3.42,1.4),(1.25,3.45,2.2),mat('obraz',(.62,.68,.60),.8),0); kvadr((.67,3.41,1.52),(1.13,3.44,1.86),mat('o2',(.08,.24,.20),.8),0)
-valec((1.95,2.4,2.3),(1.95,2.4,2.9),.006,M['cerna'],n=8); valec((1.95,2.4,2.08),(1.95,2.4,2.32),.2,mat('stin',(.8,.79,.74),.7,Emission_Color=(1,.8,.55,1),Emission_Strength=1.2),.13)
+lx=2.3 if tvar=='na_sirku' else 2.05 # lampa nesmí být za sloupkem okna
+valec((lx,2.4,2.3),(lx,2.4,2.9),.006,M['cerna'],n=8); valec((lx,2.4,2.08),(lx,2.4,2.32),.2,mat('stin',(.8,.79,.74),.7,Emission_Color=(1,.8,.55,1),Emission_Strength=1.2),.13)
 if stin: strom(-5.9 if tvar=='na_sirku' else -4.1,-5.2,-1,6.6,.5,9500,L,K,5,.15)
 for i,(x,y,v) in enumerate(((-12,-22,7),(9.5,-24,6.5),(16,-25,8),(-19,-26,8))): strom(x,y,-1.2,v,.7,16000,L,K,20+i,.3)
 kvadr((-40,-60,-1.3),(40,-.4,-1.2),mat('zem',(.13,.145,.10),.95),0)

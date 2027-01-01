@@ -7,11 +7,12 @@ Jedna stránka s kalkulačkou ceny a poptávkovým formulářem. Běží jako Cl
 Potřebuješ [Node.js](https://nodejs.org) 22.19 nebo novější. Všechny příkazy se píšou do terminálu otevřeného v téhle složce (ve Windows: pravým tlačítkem na složku, „Otevřít v Terminálu“).
 
 1. **Příprava.** `npm install` stáhne nástroje. Stačí jednou.
-2. **Údaje a ceny.** Doplň je v `udaje.json`. Co chybí, svítí na webu růžově, vyhledávače ho zatím neindexují a nasazení skončí chybou se seznamem, co doplnit. Znaky `" < > & \` v údajích nepoužívej.
+2. **Údaje a ceny.** Doplň je v `udaje.json`. Co chybí, svítí na webu růžově, vyhledávače ho zatím neindexují a nasazení skončí chybou se seznamem, co doplnit. Doménu piš bez `https://`. Znaky `" < > & \` v údajích nepoužívej.
+   - **Sliby.** Než nastavíš `"slibyPotvrzene": true`, přečti si na webu, co zákazníkům slibuješ: víkend bez příplatku, mytí hned po měření, asi tři hodiny na 11 oken, opravu šmouh zdarma, fotky po umytí, náhradu škody a mytí střešních oken. Co nechceš slíbit, v `web/index.html` přepiš.
 3. **Fotka.** Ulož ji jako `web/ja.jpg` a v `web/index.html` nahraď `<mark class="chybi">[fotka]</mark>` řádkem `<img src="ja.jpg" alt="Tvoje jméno s teleskopickou stěrkou" width="288" height="288" loading="lazy">`. Popis v `alt` uprav podle toho, co na fotce je.
 4. **E-maily.** Založ si účet na [resend.com](https://resend.com) s e-mailem, na který mají poptávky chodit. V části API Keys vytvoř klíč s právem Sending access. Klíč nikam neukládej ani neposílej, vložíš ho v dalším kroku.
 5. **Cloudflare.** Založ si účet na [cloudflare.com](https://dash.cloudflare.com/sign-up) a přihlas se příkazem `npx wrangler login`. Pak zadej dvě tajné hodnoty, každou zvlášť:
-   - `npx wrangler secret put RESEND_API_KEY` (klíč z kroku 4)
+   - `npx wrangler secret put RESEND_API_KEY` (klíč z kroku 4). Když se zeptá, jestli má Worker založit, odpověz `y`.
    - `npx wrangler secret put EMAIL_KOMU` (e-mail, na který je založený účet Resend)
 6. **Doména.** Přidej ji v Cloudflare (Add a domain). Do `wrangler.jsonc` za řádek s `"main"` připiš `"routes": [{ "pattern": "tvojedomena.cz", "custom_domain": true }],` a stejnou doménu dej do `udaje.json`.
 7. **Nasazení.** `npm run deploy` spustí testy, zkontroluje údaje a web zveřejní.
@@ -39,6 +40,7 @@ EMAIL_KOMU=tvuj@email.cz
 - `web/` stránky, obrázky, styly (`styl.css` společné věci, `uvod.css` první obrazovka, `stranka.css` zbytek) a skripty: `okno.js` (umývací okno v úvodu), `kalkulacka.js` a `dum.js` (cena a dům vedle ní), `poptavka.js` (formulář), `pohyb.js` (film a stírání), `terasa.js` (posuvník)
 - `web/_headers` bezpečnostní hlavičky a ukládání do mezipaměti
 - `src/worker.js` příjem poptávky, `src/poptavka.js` kontrola polí a text e-mailu, `src/resend.js` odeslání
+- `web/telefon.js` kontrola telefonu, kterou používá formulář i server
 - `src/udaje.js` doplnění údajů do stránek, `src/typografie.mjs` pevné mezery
 - `build.mjs` sestaví web do `dist/`, `nahled.mjs` z něj udělá náhled
 - `wrangler.jsonc` nastavení Cloudflare

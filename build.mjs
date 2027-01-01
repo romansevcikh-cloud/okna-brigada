@@ -21,7 +21,7 @@ for (const sada of ['latin', 'latin-ext']) {
 }
 
 // Každý obrázek, skript a styl, na který web odkazuje, musí v dist/ opravdu být.
-const ODKAZ = /["'(](?:\.?\/)?((?:obrazky\/|pisma\/)?[\w-]+\.(?:webp|mp4|jpg|svg|woff2|css|js))["')]/g;
+const ODKAZ = /["'(](?:\.?\/)?((?:obrazky\/|pisma\/)?[\w-]+\.(?:webp|avif|mp4|jpe?g|png|svg|woff2|css|js))["')]/gi;
 const odkazy = readdirSync('dist')
   .filter((f) => /\.(html|css|js)$/.test(f))
   .flatMap((f) => [...readFileSync(`dist/${f}`, 'utf8').matchAll(ODKAZ)].map(([, soubor]) => soubor));

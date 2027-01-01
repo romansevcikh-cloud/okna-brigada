@@ -28,10 +28,12 @@ else:
     travnik(-14,14,-26,-.5,-1.0,90000,5,.12)
     kvadr((-30,-60,-1.2),(30,-.4,-1.1),trava_mat(),0)
     for i,(x,y,v,n) in enumerate(((-6.5,-12,6,26000),(3.2,-15,5.6,26000),(7.5,-20,8,20000),(-1,-30,8,16000),(-9,-26,9,16000),(12,-30,10,16000),(-16,-34,10,14000),(4,-38,9,14000),(-5,-42,9,14000),(18,-40,11,14000))): strom(x,y,-1.1,v,.55,n,L,K,50+i,.16 if y>-18 else .28)
-    g=np.random.default_rng(4); n=60000; P=np.stack([g.uniform(-20,20,n),g.uniform(-22.8,-22.0,n),g.uniform(-1.1,.55,n)],-1)
+    kvadr((-.03,.182,z0+.05),(.03,.20,z1-.05),M['ram'],.004); kvadr((x0,.196,z0-.005),(x1,.212,z0+.03),M['ram'],.003) # klapačka a lišta u parapetu
+    g=np.random.default_rng(4); n=110000; P=np.stack([g.uniform(-20,20,n),g.uniform(-22.8,-22.0,n),g.uniform(-1.1,1.72,n)],-1)
     a=g.uniform(0,6.28,n); d=np.stack([np.cos(a),np.sin(a),g.normal(0,.6,n)],-1)*.09; e=np.stack([-np.sin(a),np.cos(a),g.normal(0,.5,n)],-1)*.05
-    Q=np.stack([P-d,P+e,P+d,P-e],1).reshape(-1,3); objekt('plot',Q.tolist(),np.arange(n*4).reshape(-1,4).tolist(),L); kvadr((-20,-22.5,-1.2),(20,-22.3,.45),mat('pl',(.03,.06,.02),.9),0)
-    kopec(-120,45,9,-2,(.10,.17,.075),2); kopec(-170,62,19,-2,(.20,.29,.25),5)
+    Q=np.stack([P-d,P+e,P+d,P-e],1).reshape(-1,3); objekt('plot',Q.tolist(),np.arange(n*4).reshape(-1,4).tolist(),L); kvadr((-20,-22.5,-1.2),(20,-22.3,1.62),mat('pl',(.03,.06,.02),.9),0)
+    # stromy za plotem, místo jednoho hřebene, který by z dálky vypadal jako kulisa
+    for i in range(16): strom(-27+i*3.6+(i*37%5-2)*.5,-46-(i*53%17),-2.5,8+(i*29%5),.6,9000,L,K,90+i,.42)
     obloha(46,38,.46,.50,5.2,.6)
     svetlo((0,6,2.5),(0,.3,1.4),150,3.5,(1,.97,.93))
     s.view_settings.exposure=.65

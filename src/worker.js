@@ -8,15 +8,24 @@ const NEJVIC_BAJTU = 20_000; // vyplněný formulář má nejvýš pár kilobajt
 function odpoved(req, status, telo) {
   const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
   if (status === 405) headers.Allow = 'POST';
-  if (!req.headers.get('Accept')?.includes('text/html')) return Response.json(telo, { status, headers });
+  if (req.method !== 'POST' || !req.headers.get('Accept')?.includes('text/html')) return Response.json(telo, { status, headers });
   return new Response(null, { status: 303, headers: { ...headers, Location: telo.ok ? '/odeslano' : '/neodeslano' } });
 }
 
-async function nactiFormular(req) {
-  const telo = await req.arrayBuffer();
-  if (telo.byteLength > NEJVIC_BAJTU) return null;
-  return new Response(telo, { headers: { 'Content-Type': req.headers.get('Content-Type') ?? '' } }).formData().catch(() => null);
+// Čte po kouscích a u moc dlouhého požadavku hned přestane. Vrátí null, když je moc dlouhý.
+async function nactiTelo(req) {
+  const kousky = [];
+  let bajtu = 0;
+  for await (const kousek of req.body ?? []) {
+    bajtu += kousek.byteLength;
+    if (bajtu > NEJVIC_BAJTU) return null;
+    kousky.push(kousek);
+  }
+  return new Blob(kousky);
 }
+
+const jakoFormular = (telo, req) =>
+  new Response(telo, { headers: { 'Content-Type': req.headers.get('Content-Type') ?? '' } }).formData().catch(() => null);
 
 // Porucha počítadla nesmí zastavit skutečnou poptávku.
 async function mocPoptavek(req, env) {
@@ -28,9 +37,10 @@ async function mocPoptavek(req, env) {
 async function prijmi(req, env, ctx) {
   if (req.method !== 'POST') return [405, { chyba: 'Jen POST.' }];
   if (req.headers.get('Origin') !== new URL(req.url).origin) return [403, { chyba: 'Odešlete prosím formulář přímo z webu.' }];
-  if (Number(req.headers.get('Content-Length')) > NEJVIC_BAJTU) return [413, { chyba: 'Poptávka je moc dlouhá.' }];
 
-  const form = await nactiFormular(req);
+  const telo = await nactiTelo(req);
+  if (!telo) return [413, { chyba: 'Poptávka je moc dlouhá.' }];
+  const form = await jakoFormular(telo, req);
   if (!form) return [400, { chyba: 'Formulář se nepodařilo přečíst.' }];
   const { data, chyba } = zkontroluj(form);
   if (chyba) return [400, { chyba }];

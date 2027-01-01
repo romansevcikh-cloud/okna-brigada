@@ -7,7 +7,7 @@ async function otisk(text) {
   return [...new Uint8Array(bajty)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// Vrátí true, když Resend e-mail přijal. Výpadek zkusí po vteřině ještě jednou.
+// Vrátí true, když Resend e-mail přijal. Výpadek zkusí po chvíli ještě jednou.
 export async function posliEmail(email, klic) {
   const body = JSON.stringify(email);
   const pozadavek = {
@@ -16,13 +16,17 @@ export async function posliEmail(email, klic) {
     body,
   };
   let duvod;
+  let cekat = 1000;
   for (let pokus = 1; pokus <= 2; pokus++) {
-    if (pokus === 2) await pauza(1000);
+    if (pokus === 2) await pauza(cekat);
     const res = await fetch('https://api.resend.com/emails', { ...pozadavek, signal: AbortSignal.timeout(6000) }).catch(() => null);
     if (res?.ok) return true;
     const chyba = await res?.json().catch(() => null);
     duvod = res ? `${res.status} ${chyba?.name ?? ''}`.trim() : 'bez odpovědi';
-    const zkusitZnovu = !res || res.status >= 500 || res.status === 429 || res.status === 409;
+    // První pokus v Resendu ještě běží. Za chvíli už vrátí jeho výsledek.
+    const jesteBezi = chyba?.name === 'concurrent_idempotent_requests';
+    if (jesteBezi) cekat = 3000;
+    const zkusitZnovu = !res || res.status >= 500 || res.status === 429 || jesteBezi;
     if (!zkusitZnovu) break; // špatný klíč nebo adresa, druhý pokus nepomůže
   }
   console.error('poptavka_neodeslana', duvod); // jen důvod, žádné osobní údaje

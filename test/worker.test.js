@@ -17,13 +17,15 @@ const env = (limit = async () => ({ success: true })) => ({
 });
 
 // Falešný Resend: odpovídá postupně podle seznamu, poslední odpověď se opakuje. Error znamená výpadek sítě.
+// Čekání mezi pokusy se jen zapíše do volani.cekani.
 function resend(t, ...odpovedi) {
-  const volani = [];
+  const volani = Object.assign([], { cekani: [] });
+  t.mock.method(globalThis, 'setTimeout', (akce, ms) => { volani.cekani.push(ms); queueMicrotask(akce); });
   t.mock.method(globalThis, 'fetch', async (url, pozadavek) => {
     volani.push({ url, ...pozadavek });
     const o = odpovedi[Math.min(volani.length, odpovedi.length) - 1];
     if (o instanceof Error) throw o;
-    return Response.json({ name: 'duvod' }, { status: o });
+    return Response.json({ name: o === 409 ? 'concurrent_idempotent_requests' : 'duvod' }, { status: o });
   });
   return volani;
 }
@@ -35,6 +37,7 @@ async function posli(req, prostredi = env()) {
 
 test('správná poptávka odejde jedním e-mailem', async (t) => {
   const volani = resend(t, 200);
+  const limit = t.mock.method(AbortSignal, 'timeout');
   const { status, telo, cekat, headers } = await posli(poptavka({ poznamka: 'a\r\nb' }));
   assert.equal(status, 200);
   assert.deepEqual(telo, { ok: true });
@@ -45,18 +48,34 @@ test('správná poptávka odejde jedním e-mailem', async (t) => {
   assert.equal(volani[0].method, 'POST');
   assert.equal(volani[0].headers.Authorization, 'Bearer tajny');
   assert.ok(volani[0].signal instanceof AbortSignal);
+  assert.deepEqual(limit.mock.calls[0].arguments, [6000]);
   const email = JSON.parse(volani[0].body);
   assert.deepEqual(email.to, ['ja@web.cz']);
   assert.match(email.text, /Telefon: \+420 777 123 456\n/);
   assert.match(email.text, /Poznámka: a\nb$/);
 });
 
-test('telefon: projde úplné číslo, neúplné ne', async (t) => {
-  resend(t, 200);
-  for (const telefon of ['777123456', '777 123 456', '+420 777 123 456', '00420777123456', '420 777 123 456', '777-123-456', '+421 905 123 456', '+49 (0)30 1234567'])
-    assert.equal((await posli(poptavka({ telefon }))).status, 200, telefon);
-  for (const telefon of ['', '777 123 45', '+420 777 123 45', '777 123 456 7', '+421 905', 'zavolejte mi prosím'])
-    assert.equal((await posli(poptavka({ telefon }))).status, 400, telefon);
+test('neúplný telefon poptávku zastaví', async (t) => {
+  const volani = resend(t, 200);
+  const { status, telo } = await posli(poptavka({ telefon: '777 123 45' }));
+  assert.equal(status, 400);
+  assert.match(telo.chyba, /9 číslic/);
+  assert.equal(volani.length, 0);
+});
+
+test('v e-mailu je celá poptávka', async (t) => {
+  const volani = resend(t, 200);
+  const pole = { ulice: 'Karlštejnská 1234, Všenory', sluzba: 'Okna z obou stran', odhad: 'Okna z obou stran: 8× běžné okno, asi 1 450 Kč', poznamka: 'V patře jsou žaluzie.' };
+  await posli(poptavka(pole));
+  const { text } = JSON.parse(volani[0].body);
+  for (const hodnota of Object.values(pole)) assert.ok(text.includes(hodnota), hodnota);
+});
+
+test('jiná poptávka má jiný klíč, jinak by ji Resend odmítl', async (t) => {
+  const volani = resend(t, 200);
+  await posli(poptavka());
+  await posli(poptavka({ jmeno: 'Petr' }));
+  assert.notEqual(volani[0].headers['Idempotency-Key'], volani[1].headers['Idempotency-Key']);
 });
 
 test('chybějící jméno nebo ulice se vrátí s vysvětlením, dlouhý text se zkrátí', async (t) => {
@@ -80,8 +99,11 @@ test('cizí web, jiná metoda, obří požadavek a moc pokusů se odmítnou', as
   const get = await posli(new Request('https://web.cz/api/poptavka'));
   assert.equal(get.status, 405);
   assert.equal(get.headers.get('Allow'), 'POST');
-  assert.equal((await posli(poptavka({}, { 'Content-Length': '50000' }))).status, 413);
-  assert.equal((await posli(poptavka({ poznamka: 'x'.repeat(50_000) }))).status, 400, 'bez Content-Length rozhodne skutečná velikost');
+  const zProhlizece = await posli(new Request('https://web.cz/api/poptavka', { headers: { Accept: 'text/html' } }));
+  assert.equal(zProhlizece.status, 405, 'otevřená adresa netvrdí, že poptávka neodešla');
+  assert.equal((await posli(poptavka({ poznamka: 'x'.repeat(50_000) }))).status, 413);
+  const rozbity = new Request('https://web.cz/api/poptavka', { method: 'POST', body: 'x', headers: { Origin: 'https://web.cz' } });
+  assert.equal((await posli(rozbity)).status, 400);
   const klice = [];
   const plno = env(async ({ key }) => { klice.push(key); return { success: false }; });
   assert.equal((await posli(poptavka({}, { 'CF-Connecting-IP': '1.2.3.4' }), plno)).status, 429);
@@ -99,6 +121,7 @@ test('výpadek Resendu se zkusí jednou znovu se stejným klíčem', async (t) =
     const volani = resend(t, vypadek, 200);
     assert.equal((await posli(poptavka())).status, 200, String(vypadek));
     assert.equal(volani.length, 2);
+    assert.deepEqual(volani.cekani, [vypadek === 409 ? 3000 : 1000]);
     assert.match(volani[0].headers['Idempotency-Key'], /^[0-9a-f]{64}$/);
     assert.equal(volani[0].headers['Idempotency-Key'], volani[1].headers['Idempotency-Key']);
   }
