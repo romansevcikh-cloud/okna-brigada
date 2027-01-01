@@ -1,0 +1,181 @@
+/* Postup: teleskopická tyč ze stejných dílů jako ve filmu. S posunem stránky se díly vysouvají a hlavice jede na konci. */
+.postup ol {
+  --hlavice: 4.8rem;
+  list-style: none;
+  position: relative;
+  isolation: isolate;
+  margin: clamp(4rem, 7vw, 6rem) 0 0;
+  padding: 0 var(--hlavice) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.postup li {
+  position: relative;
+  padding: 4.4rem 1.8rem 0 0;
+}
+.postup li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--tl);
+  translate: 0 -50%;
+  background: linear-gradient(var(--smer, 180deg), var(--dil));
+  border-radius: 2px;
+}
+.postup li {
+  --tl: 30px;
+  --dil: #3b4644, #6b7775 22%, #1c2423 48%, #0c1211;
+}
+.postup li:nth-child(2) {
+  --tl: 23px;
+}
+.postup li:nth-child(3) {
+  --tl: 17px;
+}
+.postup li:nth-child(2),
+.postup li:nth-child(3) {
+  --dil: #b9c2c4, #f4f7f7 24%, #9aa5a8 55%, #6d787b;
+}
+.postup li:nth-child(4) {
+  --tl: 10px;
+}
+/* Zelené zámky mezi díly */
+.postup li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 0;
+  width: 22px;
+  height: calc(var(--tl) + 4px);
+  translate: 0 -50%;
+  background: linear-gradient(var(--smer, 180deg), #1b8f7b, #2fb39c 24%, #0a6b5d 52%, #064a41);
+  border-radius: 4px;
+}
+.postup ol::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(100% - var(--hlavice) - 1.95rem);
+  top: -2.75rem;
+  width: 8rem;
+  aspect-ratio: 900 / 620;
+  background: url(obrazky/sterka.webp) 50% 0 / 100% auto no-repeat;
+  rotate: 90deg;
+  pointer-events: none;
+}
+.postup h3 {
+  margin-bottom: 0.4rem;
+}
+.postup li p {
+  color: var(--tlumeny);
+}
+@media (max-width: 48rem) {
+  /* Tyč stojí svisle vlevo od textu. Řádky jsou stejně vysoké, aby hlavice jela rovnoměrně s dílem. */
+  .postup ol {
+    --hlavice: 3.2rem;
+    --smer: 90deg;
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-rows: 1fr;
+    margin: 2.5rem 0 0 1.2rem;
+    padding: 0 0 var(--hlavice);
+  }
+  .postup li {
+    padding: 0 0 1.6rem 2.4rem;
+  }
+  .postup li::before {
+    right: auto;
+    bottom: 0;
+    width: var(--tl);
+    height: auto;
+    translate: -50% 0;
+  }
+  .postup li:not(:last-child)::after {
+    left: 0;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    width: calc(var(--tl) + 4px);
+    height: 18px;
+    translate: -50% 0;
+  }
+  .postup ol::after {
+    left: -2.1rem;
+    top: calc(100% - var(--hlavice) - 0.85rem);
+    width: 4.2rem;
+    rotate: 180deg;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .postup ol {
+      view-timeline: --postup block;
+    }
+    .postup li:not(:first-child)::before {
+      animation: vysun linear both;
+      animation-timeline: --postup;
+      animation-range: cover calc(12% + var(--i) * 10%) cover calc(22% + var(--i) * 10%);
+    }
+    .postup li:not(:last-child)::after {
+      animation: zamek linear both;
+      animation-timeline: --postup;
+      animation-range: cover calc(12% + var(--i) * 10%) cover calc(13% + var(--i) * 10%);
+    }
+    .postup ol::after {
+      animation: dojed linear both;
+      animation-timeline: --postup;
+      animation-range: cover 12% cover 42%;
+    }
+    .postup li {
+      --i: 0;
+    }
+    .postup li:nth-child(3) {
+      --i: 1;
+    }
+    .postup li:nth-child(4) {
+      --i: 2;
+    }
+    .postup li:nth-child(2)::after {
+      --i: 1;
+    }
+    .postup li:nth-child(3)::after {
+      --i: 2;
+    }
+    @keyframes vysun {
+      from {
+        transform: translate(var(--dx, -100%), var(--dy, 0));
+        clip-path: inset(var(--dz, 0) 0 0 var(--dw, 100%));
+      }
+      to {
+        transform: none;
+        clip-path: inset(0);
+      }
+    }
+    @keyframes zamek {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes dojed {
+      from {
+        left: calc((100% - var(--hlavice)) / 4 - 1.95rem);
+      }
+    }
+    @media (max-width: 48rem) {
+      .postup li {
+        --dx: 0;
+        --dy: -100%;
+        --dz: 100%;
+        --dw: 0;
+      }
+      @keyframes dojed {
+        from {
+          top: calc((100% - var(--hlavice)) / 4 - 0.85rem);
+        }
+      }
+    }
+  }
+}

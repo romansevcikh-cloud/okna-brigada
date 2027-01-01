@@ -1,0 +1,75 @@
+/* Otázky */
+main > .otazky {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--sloupce);
+}
+.otazky h2 {
+  grid-row: 1 / 20;
+}
+.otazky details {
+  border-bottom: 1px solid var(--linka);
+}
+.otazky details:last-child {
+  border: 0;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  font-weight: 640;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--sklo), var(--sklo)) 50% / 14px 2px no-repeat,
+    linear-gradient(var(--sklo), var(--sklo)) 50% / 2px 14px no-repeat;
+  transition: rotate 0.3s var(--dojezd);
+}
+[open] summary::after {
+  rotate: 45deg;
+}
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 0.35s var(--dojezd),
+    content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content {
+  height: auto;
+}
+.otazky details p {
+  padding: 0 2rem 1.4rem 0;
+  color: var(--tlumeny);
+}
+@media (max-width: 60rem) {
+  main > .otazky {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .otazky h2 {
+    grid-row: auto;
+    margin-bottom: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  summary::after {
+    forced-color-adjust: none;
+  }
+}

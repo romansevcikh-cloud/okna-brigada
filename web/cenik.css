@@ -1,0 +1,123 @@
+/* Jedno okno napůl: levé křídlo z ulice, pravé zevnitř */
+main > .cenik {
+  padding-inline: 0;
+  padding-top: var(--mezera-mala);
+}
+.cenik h2,
+.varianty,
+.podminky {
+  margin-inline: max(var(--okraj), (100% - var(--sirka)) / 2);
+}
+.pulene {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(2rem, 4vw, 3.4rem);
+  height: clamp(19rem, 52vw, 44rem);
+  overflow: hidden;
+}
+.pulka {
+  position: relative;
+  overflow: hidden;
+}
+/* Obrázek 16 : 9 vyplní výšku i šířku celé dvojice, každá půlka ukazuje svou stranu. */
+.pulka > img,
+.pulka .stirani {
+  position: absolute;
+  --w: max(100vw, clamp(19rem, 52vw, 44rem) * 16 / 9);
+}
+.pulka > img {
+  width: var(--w);
+  height: auto;
+  top: 50%;
+  translate: 0 -50%;
+  max-width: none;
+}
+.venku > img {
+  right: calc(var(--w) / -2);
+}
+.uvnitr > img:first-child {
+  left: calc(var(--w) / -2);
+}
+/* Poloha skla v obrázcích jako díl jejich šířky a výšky. Změřeno na vykreslené scéně 3d/pul.py. */
+.pulka .stirani {
+  --vy: calc(var(--w) * 9 / 16);
+  --sklo-sirka: 0.2053;
+  --sklo-vyska: 0.5062;
+  --sklo-nad-stredem: 0.2661;
+  --sklo-od-stredu: 0.0146;
+  width: calc(var(--w) * var(--sklo-sirka));
+  height: calc(var(--vy) * var(--sklo-vyska));
+  top: calc(50% - var(--vy) * var(--sklo-nad-stredem));
+}
+.venku .stirani {
+  right: calc(var(--w) * var(--sklo-od-stredu));
+}
+.uvnitr .stirani {
+  --sklo-sirka: 0.2041;
+  --sklo-vyska: 0.5033;
+  --sklo-nad-stredem: 0.2712;
+  left: calc(var(--w) * var(--sklo-od-stredu));
+  --zpozdeni: 1.5s;
+}
+/* Kytka a závěs stojí před sklem, pěna i stěrka jsou proto pod nimi. Výřez 1030–1450 × 250–890 z obrázku 2000 × 1125. */
+.pulka > .popredi {
+  width: calc(var(--w) * 0.21);
+  left: calc(var(--w) * 0.015);
+  top: calc(50% - var(--w) * 0.15625);
+  translate: none;
+}
+.varianty {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--sloupce);
+  margin-top: 1.8rem;
+}
+.varianty h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+}
+.sazba {
+  margin: 0.1rem 0 0.7rem;
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-weight: 690;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.sazba small {
+  font-size: max(1rem, 0.42em);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.varianty p:last-child {
+  max-width: 26rem;
+  color: var(--tlumeny);
+}
+.podminky {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem var(--sloupce);
+  align-items: start;
+}
+.podminky p {
+  max-width: 24rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+@media (max-width: 48rem) {
+  .podminky {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .podminky dl {
+    padding: 0;
+  }
+}
+@media (max-width: 34rem) {
+  .pulene {
+    height: 78vw;
+  }
+  .pulka > img,
+  .pulka .stirani {
+    --w: 170vw;
+  }
+}

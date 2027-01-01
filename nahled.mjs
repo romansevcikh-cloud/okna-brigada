@@ -9,10 +9,10 @@ const data = (f) => `data:${TYPY[extname(f)]};base64,${readFileSync(`dist/${f}`)
 const vloz = (text) => text.replace(/(?:obrazky|pisma)\/[\w-]+\.\w+/g, data);
 
 // Každý obrázek je v náhledu jednou jako CSS proměnná, ať se stejný soubor neopakuje.
-function styl() {
+function styl(html) {
   const soubory = new Set();
-  const css = ['styl.css', 'uvod.css', 'stranka.css']
-    .map(cti)
+  const css = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)]
+    .map(([, f]) => cti(f))
     .join('\n')
     .replace(/url\(['"]?(obrazky\/[\w-]+\.webp)['"]?\)/g, (_, f) => {
       soubory.add(f);
@@ -33,15 +33,16 @@ function skript(f, hotove = new Set()) {
 
 mkdirSync('nahled', { recursive: true });
 for (const stranka of ['index.html', 'ochrana-udaju.html']) {
+  const zdroj = cti(stranka);
   const html = vloz(
-    cti(stranka)
+    zdroj
       .replace(/<link rel="(preload|icon)"[^>]*>\n/g, '')
       .replace('</head>', '<script>window.fetch = async () => Response.json({ ok: true });</script>\n</head>'),
   )
-    .replace(/<link rel="stylesheet" href="styl.css">/, () => `<style>${styl()}</style>`)
+    .replace(/<link rel="stylesheet" href="styl.css">/, () => `<style>${styl(zdroj)}</style>`)
     .replace(/<link rel="stylesheet"[^>]*>\n/g, '')
     .replace(/<script type="module" src="([^"]+)"><\/script>/g, (_, f) => `<script type="module">${skript(f)}</script>`)
-    .replaceAll('href="ochrana-udaju"', 'href="ochrana-udaju.html"')
+    .replaceAll('href="/ochrana-udaju"', 'href="ochrana-udaju.html"')
     .replaceAll('href="/', 'href="index.html');
   writeFileSync(`nahled/${stranka}`, html);
 }

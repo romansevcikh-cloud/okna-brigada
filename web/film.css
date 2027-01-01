@@ -1,0 +1,71 @@
+/* Okna v patře: krátký film */
+main > .patro {
+  background: var(--plocha);
+  padding-inline: 0;
+  padding-bottom: 1rem;
+}
+.patro-text {
+  margin-inline: max(var(--okraj), (100% - var(--sirka)) / 2);
+}
+.patro-text p {
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--tlumeny);
+}
+.patro figure {
+  position: relative;
+  margin-top: clamp(2rem, 4vw, 3.4rem);
+}
+.patro video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 92svh;
+  object-fit: cover;
+}
+.pod-filmem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem max(var(--okraj), (100% - var(--sirka)) / 2);
+}
+.prehrat {
+  flex: none;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 99rem;
+  padding: 0.6rem 1.2rem;
+  background: #dbe8e6;
+  color: var(--text);
+  font:
+    620 1rem/1.2 Sofia,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .prehrat:hover {
+    background: #c9dedb;
+  }
+}
+@media (max-width: 22rem) {
+  /* Delší nápis „Přehrát znovu“ by popisek zalomil a stránka by poskočila. */
+  .pod-filmem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+}
+@media (forced-colors: active) {
+  .prehrat {
+    border: 1px solid;
+  }
+}
+@media (scripting: none) {
+  .prehrat {
+    display: none;
+  }
+}

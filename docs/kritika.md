@@ -216,6 +216,12 @@ Oba kritici napsali „HOTOVO NA 100 %“. Až po nasazení půjde ověřit doru
 
 Hodnotilo se v Chromiu se simulovaným dotykem. Před spuštěním je potřeba web jednou projít na iPhonu v Safari, hlavně stírání prstem a film.
 
+## Nezávislá kontrola kódu: bez chyb ve fungování
+
+1. Soubor se styly měl 1 151 řádků a míchal sedm částí stránky. Opraveno: každá část má svůj soubor i s úpravami pro mobil.
+2. Kontakty v patičce byly opsané v pěti stránkách. Opraveno: jsou jednou v `src/paticka.html`.
+3. Komentář v kalkulačce popisoval něco, co kód už nedělá. Opraveno: smazaný.
+
 # Základní verze
 
 Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. Údaje, které může dodat jen majitel (jméno, telefon, fotka a podobně), vypisoval zvlášť bez srážky.

@@ -1,0 +1,284 @@
+/* Kalkulačka: dům dostává okna podle toho, co si návštěvník nakliká */
+main > .cena {
+  background: linear-gradient(var(--nebe), #eef4f5 88%);
+  padding-bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto 1fr;
+  gap: 2rem var(--sloupce);
+  overflow: clip;
+} /* hidden by zrušilo přilepenou cenu na mobilu */
+.cena-hlava {
+  grid-column: 1;
+}
+.kalkulacka {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  display: grid;
+  gap: 1.6rem;
+  padding-bottom: clamp(2rem, 5vw, 4.5rem);
+}
+.okna {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.okna li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid #bccdd3;
+}
+.okna li:first-child {
+  border: 0;
+}
+.popis label {
+  display: block;
+  font-weight: 640;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.popis small {
+  display: block;
+  line-height: 1.35;
+  color: #4b5956;
+}
+.pocet {
+  display: flex;
+  align-items: center;
+}
+.pocet input {
+  width: 2.9rem;
+  height: 2.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    640 1.25rem/1 Sofia,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 0;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  border-radius: 6px;
+}
+.pocet input:focus-visible {
+  outline-offset: -3px;
+}
+.pocet input::-webkit-inner-spin-button {
+  display: none;
+}
+.pocet button {
+  --znak: linear-gradient(var(--sklo), var(--sklo)) 50% / 14px 2px no-repeat;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--znak), var(--kolecko, #fff);
+  transition: transform 0.1s ease-out;
+}
+.pocet .plus {
+  background:
+    var(--znak),
+    linear-gradient(var(--sklo), var(--sklo)) 50% / 2px 14px no-repeat,
+    var(--kolecko, #fff);
+}
+@media (hover: hover) {
+  .pocet button:hover {
+    --kolecko: #c9dedb;
+  }
+}
+.pocet button:active {
+  transform: scale(0.92);
+}
+.kalkulacka fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+}
+.kalkulacka legend {
+  padding: 0 0 0.7rem;
+  font-weight: 640;
+}
+.kalkulacka fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+.kalkulacka fieldset input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.kalkulacka fieldset span {
+  display: block;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.55);
+  font-weight: 620;
+  line-height: 1.3;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.kalkulacka fieldset small {
+  display: block;
+  font-weight: 400;
+  color: #4b5956;
+  transition: color 0.2s;
+}
+.kalkulacka :checked + span {
+  background: var(--sklo);
+  color: #fff;
+}
+.kalkulacka :checked + span small {
+  color: #d9efea;
+}
+.kalkulacka fieldset :focus-visible + span {
+  outline: 3px solid var(--sklo);
+  outline-offset: 3px;
+}
+.vysledek {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+.vysledek output {
+  display: grid;
+  gap: 0.2rem;
+}
+.vysledek small {
+  color: #4b5956;
+}
+#castka {
+  font-size: clamp(2.6rem, 4.6vw, 4rem);
+  font-weight: 690;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 60rem) {
+  main > .cena {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .kalkulacka {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  /* Cena zůstává dole na očích, dokud je kalkulačka na obrazovce. */
+  .kalkulacka {
+    order: 2;
+    display: block;
+    padding: 1.6rem var(--okraj) 0;
+    margin-inline: calc(var(--okraj) * -1);
+    background: #fff;
+  }
+  .kalkulacka fieldset span {
+    background: var(--plocha);
+  }
+  .pocet {
+    --kolecko: #e6eeed;
+  }
+  .okna {
+    margin: 1rem 0;
+  }
+  .okna li {
+    border-color: var(--linka);
+  }
+  .vysledek {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.8rem;
+    margin-inline: calc(var(--okraj) * -1);
+    padding: 0.8rem var(--okraj);
+    background: #fff;
+    box-shadow: 0 -1px 0 var(--linka);
+  }
+  #castka {
+    font-size: 1.6rem;
+  }
+  .vysledek small {
+    line-height: 1.25;
+  }
+  .pocet > * {
+    scroll-margin-bottom: 8rem;
+  }
+  .vysledek .tlacitko {
+    padding-inline: 1.2rem;
+    font-size: 1.05rem;
+  }
+}
+@media (max-width: 34rem) {
+  /* Na displej se pod dům musí vejít volba stran i první řádek oken. */
+  main > .cena {
+    padding-top: 1.6rem;
+    row-gap: 0.9rem;
+  }
+  .cena-hlava p {
+    font-size: 1rem;
+    margin-top: 0.4rem;
+  }
+  .kalkulacka {
+    padding-top: 1rem;
+  }
+  .kalkulacka legend {
+    position: absolute;
+    left: -99rem; /* čtečka ho přečte, na displeji šetří místo */
+  }
+}
+@media (max-width: 22rem) {
+  #vypocet:not(.minimum) {
+    display: none;
+  }
+  #castka {
+    white-space: nowrap;
+    font-size: 1.45rem;
+  }
+  .vysledek .tlacitko {
+    padding-inline: 0.9rem;
+    font-size: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .pocet button {
+    border: 1px solid;
+  }
+  .pocet button {
+    forced-color-adjust: none;
+  }
+  .kalkulacka fieldset span {
+    border: 1px solid;
+  }
+  .kalkulacka :checked + span {
+    outline: 3px solid Highlight;
+  }
+}
+/* Bez JavaScriptu nemá smysl nic, co se ovládá skriptem. */
+@media (scripting: none) {
+  main > .cena {
+    padding-bottom: 2.5rem;
+  }
+  .cena noscript p {
+    margin-top: 1rem;
+  }
+  .cena .podnadpis,
+  .kalkulacka {
+    display: none;
+  }
+}

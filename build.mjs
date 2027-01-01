@@ -6,11 +6,13 @@ import { chybejici, dopln } from './src/udaje.js';
 
 const udaje = JSON.parse(readFileSync('udaje.json', 'utf8'));
 const chybi = chybejici(udaje);
+// Kontakty a řešení sporů musí být v patičce všech stránek stejné.
+const paticka = readFileSync('src/paticka.html', 'utf8').trim().replaceAll('\n', '\n  ');
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('web', 'dist', { recursive: true });
 for (const f of readdirSync('web').filter((f) => /\.(html|xml|txt)$/.test(f))) {
-  const text = dopln(readFileSync(`web/${f}`, 'utf8'), udaje);
+  const text = dopln(readFileSync(`web/${f}`, 'utf8').replace('{{paticka}}', paticka), udaje);
   writeFileSync(`dist/${f}`, f.endsWith('.html') ? fixHtml(text) : text);
   if (text.includes('[fotka]')) chybi.push('fotka');
 }
@@ -25,7 +27,8 @@ const ODKAZ = /["'(](?:\.?\/)?((?:obrazky\/|pisma\/)?[\w-]+\.(?:webp|avif|mp4|jp
 const odkazy = readdirSync('dist')
   .filter((f) => /\.(html|css|js)$/.test(f))
   .flatMap((f) => [...readFileSync(`dist/${f}`, 'utf8').matchAll(ODKAZ)].map(([, soubor]) => soubor));
-for (const soubor of new Set(odkazy)) if (!statSync(`dist/${soubor}`, { throwIfNoEntry: false })?.size) chybi.push(`soubor ${soubor}`);
+for (const soubor of new Set(odkazy))
+  if (!statSync(`dist/${soubor}`, { throwIfNoEntry: false })?.size) chybi.push(`soubor ${soubor}`);
 
 if (chybi.length) console.error(`Na webu chybí nebo je špatně napsané: ${chybi.join(', ')}`);
 if (chybi.length && process.argv.includes('--ostra')) process.exit(1);

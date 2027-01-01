@@ -1,0 +1,96 @@
+.dum {
+  grid-column: 1;
+  align-self: end;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 2132 / 1007;
+  width: 120%;
+  margin-left: -14%;
+}
+.dum > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dum::before {
+  content: '';
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  bottom: 0;
+  height: 2.2%;
+  background: url(obrazky/trava.webp) 0 0 / auto 100% repeat-x;
+}
+/* Souřadnice oken jsou v metrech od levého dolního rohu obrázku, který zabírá 16,4 m. */
+.okno-domu {
+  --m: calc(100cqw / 16.4);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--w) * var(--m));
+  aspect-ratio: var(--w) / var(--h);
+  background: 0 0 / 100% 100%;
+  transform-origin: 0 100%;
+  translate: calc(var(--x) * var(--m)) calc(var(--z) * -1 * var(--m));
+  scale: var(--k);
+  transition:
+    translate 0.55s var(--dojezd),
+    scale 0.55s var(--dojezd),
+    opacity 0.2s;
+}
+.o1 {
+  background-image: url(obrazky/o1.webp);
+}
+.o2 {
+  background-image: url(obrazky/o2.webp);
+}
+.o3 {
+  background-image: url(obrazky/o3.webp);
+}
+.o4 {
+  background-image: url(obrazky/o4.webp);
+}
+/* Pěna a stěrka jsou jen na skle, ne na rámu a na zdi kolem něj. */
+.okno-domu .stirani {
+  --trvani: 0.9s;
+  position: absolute;
+  inset: calc(0.26 * var(--m));
+}
+.okno-domu .stirani i {
+  background-size: 220%;
+}
+.okno-domu {
+  animation: pribyde 0.35s 0.25s var(--dojezd) backwards; /* sousední okna nejdřív uhnou */
+}
+@keyframes pribyde {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 60rem) {
+  .dum {
+    width: 134%;
+    margin-left: -16%;
+    order: 1;
+    margin-bottom: -2rem;
+  }
+}
+@media (max-width: 34rem) {
+  .dum {
+    width: 104%;
+    margin-left: -2%;
+    margin-bottom: -0.9rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .okno-domu {
+    animation: none;
+    transition: none;
+  }
+}
+@media (scripting: none) {
+  .dum {
+    display: none;
+  }
+}

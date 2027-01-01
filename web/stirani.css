@@ -1,0 +1,57 @@
+/* Pěna a stěrka, která ji jednou stáhne. Obě řídí --tah: jak velký díl výšky už je umytý. */
+@property --tah {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+.stirani i {
+  position: absolute;
+  inset: 0;
+  background: url(obrazky/pena.webp) 30% 40% / cover;
+  clip-path: inset(var(--tah) 0 0 0);
+}
+.stirani::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--tah);
+  aspect-ratio: 900 / 620;
+  margin-top: -10.6%;
+  background: url(obrazky/sterka.webp) 50% 0 / 109% auto no-repeat;
+  opacity: 0;
+} /* 10,6 % šířky je od okraje obrázku ke spodní hraně gumy */
+.hraje .stirani {
+  animation: setri var(--trvani, 1.5s) var(--zpozdeni, 0.3s) cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+.hraje .stirani::after {
+  animation: ukaz-sterku var(--trvani, 1.5s) var(--zpozdeni, 0.3s) linear both;
+}
+@keyframes setri {
+  from {
+    --tah: 0%;
+  }
+  to {
+    --tah: 100%;
+  }
+}
+@keyframes ukaz-sterku {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  85% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stirani {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .stirani {
+    display: none;
+  }
+}
