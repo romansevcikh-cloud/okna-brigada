@@ -2,6 +2,9 @@
 export async function castSouboru(req, soubor) {
   const [, od, po] = req.headers.get('Range')?.match(/^bytes=(\d+)-(\d*)$/) ?? [];
   if (req.method !== 'GET' || od === undefined || soubor.status !== 200) return soubor;
+  // Prohlížeč má kus staršího filmu, nesmí k němu dostat kus nového.
+  const ifRange = req.headers.get('If-Range');
+  if (ifRange && ifRange !== soubor.headers.get('ETag')) return soubor;
   const data = await soubor.arrayBuffer();
   const zacatek = Number(od);
   const konec = Math.min(po ? Number(po) : Infinity, data.byteLength - 1);

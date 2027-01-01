@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { castSouboru } from '../src/rozsah.js';
 
-const cast = (range) => castSouboru(new Request('https://a.cz/film.mp4', { headers: range ? { Range: range } : {} }), new Response('0123456789', { headers: { 'Content-Type': 'video/mp4' } }));
+const cast = (range, dalsi = {}, method = 'GET') => castSouboru(
+  new Request('https://a.cz/film.mp4', { method, headers: { ...(range && { Range: range }), ...dalsi } }),
+  new Response('0123456789', { headers: { 'Content-Type': 'video/mp4', ETag: '"novy"' } }),
+);
 
 test('vrátí jen požadovanou část', async () => {
   for (const [range, telo, rozsah] of [
@@ -28,4 +31,13 @@ test('část za koncem souboru odmítne, bez rozsahu pošle všechno', async () 
   const cely = await cast();
   assert.equal(cely.status, 200);
   assert.equal(await cely.text(), '0123456789');
+});
+
+test('po výměně filmu pošle celý nový soubor, ne jen část', async () => {
+  assert.equal((await cast('bytes=5-', { 'If-Range': '"stary"' })).status, 200);
+  assert.equal((await cast('bytes=5-', { 'If-Range': '"novy"' })).status, 206);
+});
+
+test('na dotaz HEAD se nic nekrájí', async () => {
+  assert.equal((await cast('bytes=5-', {}, 'HEAD')).status, 200);
 });

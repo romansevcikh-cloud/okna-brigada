@@ -195,6 +195,10 @@ Skóre kleslo, protože přibyl skutečný film.
 5. Film byl na velké obrazovce měkký. Opraveno, počítač dostane Full HD, mobil menší verzi.
 6. Bez JavaScriptu byl text nalepený na nadpis a okna v ceníku zůstala zapěněná. Opraveno.
 
+## Backend, 6. kolo, 99 %, 1 výtka
+
+1. Po výměně filmu mohl prohlížeč slepit kus starého a kus nového souboru. Opraveno (`If-Range`), hlídá to test.
+
 # Základní verze
 
 Nezávislý kritik hodnotil osm oblastí od 0 do 100, celek je jejich průměr. Údaje, které může dodat jen majitel (jméno, telefon, fotka a podobně), vypisoval zvlášť bez srážky.
