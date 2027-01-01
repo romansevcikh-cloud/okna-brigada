@@ -193,6 +193,8 @@ summary::after { content: ''; flex: none; width: 14px; height: 14px; background:
   .odeslat .tlacitko { width: 100%; }
 }
 @media (max-width: 22rem) {
+  .hlavicka { font-size: .95rem; }
+  .tlacitko.maly { padding-inline: .8rem; font-size: .95rem; }
   .okna li { grid-template-columns: minmax(0, 1fr) auto; }
   .tvar { display: none; }
 }
