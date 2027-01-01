@@ -26,6 +26,7 @@
   --sklo: #0a6b5d; /* zelená hrana řezaného skla: tlačítka, odkazy, výběr */
   --chyba: #b3261e;
   --okraj: clamp(1.25rem, 5vw, 4rem);
+  --lista: 4.2rem; /* výška horní lišty */
   --mezera: clamp(4.5rem, 10vw, 9rem); /* hlavní části */
   --mezera-mala: clamp(3.5rem, 7vw, 6rem); /* vedlejší části */
   --sloupce: clamp(2rem, 6vw, 5rem); /* mezera mezi levým a pravým sloupcem */
@@ -56,6 +57,11 @@ h2,
 h3 {
   margin: 0;
   text-wrap: balance;
+}
+h1 {
+  font-weight: 690;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 h2 {
   font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.4rem);
@@ -173,7 +179,8 @@ main > .vedlejsi {
   display: flex;
   align-items: center;
   gap: 0.75rem 1.8rem;
-  padding: 0.5rem max(var(--okraj), (100% - var(--sirka)) / 2);
+  height: var(--lista);
+  padding: 0 max(var(--okraj), (100% - var(--sirka)) / 2);
   background: rgb(240 243 242 / 0.72);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);

@@ -16,7 +16,7 @@ Sebráno 1. 1. 2027 z pravidel [Impeccable](https://botmonster.com/web-dev/impec
 | 10 | Ilustrace složená z geometrických tvarů | Byla, nahradily ji vlastní 3D scény |
 | 11 | Umělé obrázky s chybami a cizím světlem | Všechny scény jsou vymodelované, se stejným domem, sluncem i nářadím |
 | 12 | Stejné najíždění každé části při posunu | Není. Hýbe se jen to, co něco ukazuje: stěrka, tyč, dům, terasa |
-| 13 | Poskakování a nekonečné pulzování | Není. Jediná smyčka je pomalý stín stromu, při omezení pohybu stojí |
+| 13 | Poskakování a nekonečné pulzování | Není. Nic neběží pořád. Stín stromu se čtyřikrát pomalu zhoupne a zastaví, při omezení pohybu stojí |
 | 14 | Skleněné a svítící plochy jako ozdoba | Průsvitná je jen lišta nahoře, kvůli čitelnosti |
 | 15 | Čísla 01, 02, 03 bez důvodu | Čísla jsou jen u postupu, kde na pořadí záleží |
 | 16 | Dlouhé pomlčky a údernické dvojice vět | V textech nejsou |

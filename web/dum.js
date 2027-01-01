@@ -4,11 +4,11 @@ const OKRAJ = 0.16; // kousek zdi se stínem kolem okna na obrázku
 const ROZMERY = { o1: [0.6, 0.9], o2: [1.2, 1.5], o3: [0.9, 2.2], o4: [3, 2.2] };
 const DVERE = ['o3', 'o4']; // sahají k zemi, patří vždycky do přízemí
 const NEJVIC = 16; // víc oken by na fasádě bylo moc malých
-const MEZERA = 0.5;
+const MEZERA = 0.25; // nejmenší zeď mezi okny
 const OSY = 4; // kolik sloupců oken má prázdná fasáda
 // Od kdy do kdy je na podlaží volná zeď a v jaké výšce začínají nejvyšší okna.
-const PATRO = { od: 3.6, do: 12.8, spodek: 3.35, nejvyssi: 1.5 };
-const PRIZEMI = { od: 3.6, do: 10.9, spodek: 0.2, nejvyssi: 2.2 };
+const PATRO = { od: 3.4, do: 12.8, spodek: 3.35, nejvyssi: 1.5 };
+const PRIZEMI = { od: 3.4, do: 10.95, spodek: 0.2, nejvyssi: 2.2 };
 
 const podlazi = new Map(); // kam bylo které okno umístěné, aby se při přidání dalšího nestěhovalo
 const potreba = (rada) => rada.reduce((soucet, o) => soucet + ROZMERY[o.druh][0] + MEZERA, MEZERA);
@@ -49,26 +49,31 @@ function postav({ klic, druh }, x, z, k) {
   el.style.setProperty('--k', k);
 }
 
-// Okna jdou zleva v pravidelných sloupcích, horní hrany mají v jedné rovině. Když se nevejdou, celá řada se zmenší.
-function rozmisti(rada, kde) {
+// Kolik zdi zbývá mezi okny, když se na podlaží rozmístí rovnoměrně.
+function rozestup([rada, kde], k) {
   const misto = kde.do - kde.od;
-  const k = Math.min(1, misto / potreba(rada));
-  const sirkaBeznehoOkna = ROZMERY.o2[0];
-  const volne = Math.floor((misto - potreba(rada)) / (sirkaBeznehoOkna + MEZERA));
+  const volne = Math.floor((misto - potreba(rada) * k) / (ROZMERY.o2[0] + MEZERA));
   const prazdne = Math.max(0, Math.min(OSY - rada.length, volne));
-  const okna = rada.reduce((soucet, o) => soucet + ROZMERY[o.druh][0] * k, 0) + prazdne * sirkaBeznehoOkna;
-  const mezera = (misto - okna) / (rada.length + prazdne + 1);
-  let x = kde.od;
-  for (const okno of rada) {
-    const [w, h] = ROZMERY[okno.druh];
-    x += mezera;
-    postav(okno, x, kde.spodek + (kde.nejvyssi - h) * k, k);
-    x += w * k;
+  const okna = rada.reduce((soucet, o) => soucet + ROZMERY[o.druh][0] * k, 0) + prazdne * ROZMERY.o2[0];
+  return (misto - okna) / (rada.length + prazdne + 1);
+}
+
+// Obě podlaží mají stejné měřítko i rozestupy, okna proto stojí pod sebou. Horní hrany řady jsou v jedné rovině.
+function rozmisti(patra) {
+  const k = Math.min(1, ...patra.map(([rada, kde]) => (kde.do - kde.od) / potreba(rada)));
+  const mezera = Math.min(...patra.map((p) => rozestup(p, k)));
+  for (const [rada, kde] of patra) {
+    let x = kde.od + mezera;
+    for (const okno of rada) {
+      const [w, h] = ROZMERY[okno.druh];
+      postav(okno, x, kde.spodek + (kde.nejvyssi - h) * k, k);
+      x += w * k + mezera;
+    }
   }
 }
 
 export function ukazDum(okna) {
   const kusy = vyber(okna);
   for (const el of dum.querySelectorAll('.okno-domu')) if (!kusy.some((o) => o.klic === el.dataset.klic)) el.remove();
-  for (const [rada, kde] of rozdel(kusy)) rozmisti(rada, kde);
+  rozmisti(rozdel(kusy));
 }

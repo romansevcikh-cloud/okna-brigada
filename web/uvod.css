@@ -7,12 +7,12 @@
   container-type: inline-size;
 }
 main > .uvod {
-  margin-top: -4.2rem;
+  margin-top: calc(-1 * var(--lista));
   padding-block: 0;
   display: grid;
   align-items: center;
   min-height: max(30rem, var(--vyska));
-} /* 4.2rem je výška hlavičky */
+}
 /* Poloha skla v obrázku (--sx, --sy, --sw, --sh) je vypsaná ze 3D scény, viz SKLO v 3d/uvod.py. */
 .scena {
   --sx: 55.31%;
@@ -69,7 +69,7 @@ main > .uvod {
 .sklo.umyte::before {
   display: none;
 }
-.sklo.kresli:not(.cisto) {
+.sklo.prevzato:not(.cisto) {
   cursor: none;
 }
 .sklo canvas {
@@ -86,7 +86,13 @@ main > .uvod {
   height: auto;
   pointer-events: none;
   transform-origin: 50% 9.7%;
-  filter: drop-shadow(0 14px 12px rgb(10 24 26 / 0.32));
+  /* Stín padá pořád stejným směrem, i když se stěrka točí. */
+  --dolu: 14px;
+  --stranou: 6px;
+  filter: drop-shadow(
+    calc(var(--stranou) * cos(var(--uhel, 0rad)) + var(--dolu) * sin(var(--uhel, 0rad)))
+      calc(var(--dolu) * cos(var(--uhel, 0rad)) - var(--stranou) * sin(var(--uhel, 0rad))) 12px rgb(10 24 26 / 0.3)
+  );
   transition:
     opacity 0.4s,
     scale 0.2s var(--dojezd),
@@ -94,7 +100,8 @@ main > .uvod {
 }
 .sterka.zvednuta {
   scale: 1.06;
-  filter: drop-shadow(0 26px 20px rgb(10 24 26 / 0.26));
+  --dolu: 24px;
+  --stranou: 11px;
 }
 .sterka.prebira {
   transition: transform 0.14s ease-out;
@@ -152,11 +159,8 @@ main > .uvod {
   max-width: min(42cqw, 36rem);
   pointer-events: auto;
 }
-h1 {
+.uvod h1 {
   font-size: clamp(2.6rem, 11.4cqw, 4rem);
-  font-weight: 690;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
 }
 .perex {
   font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
@@ -180,8 +184,27 @@ h1 {
   }
 }
 @media (min-aspect-ratio: 1/1) {
-  h1 {
+  .uvod h1 {
     font-size: clamp(2.7rem, 6.2cqw, 6rem);
+  }
+}
+/* Telefon naležato: všechno až po tlačítko se musí vejít na výšku displeje. */
+@media (min-aspect-ratio: 1/1) and (max-height: 30rem) {
+  main > .uvod {
+    min-height: max(20rem, var(--vyska));
+  }
+  .uvod .uvod-text {
+    padding: 4.4rem 0 1rem;
+  }
+  .uvod h1 {
+    font-size: 2.3rem;
+  }
+  .uvod .perex {
+    font-size: 1.05rem;
+    margin: 0.7rem 0 0.9rem;
+  }
+  .uvod .akce {
+    gap: 0 1.4rem;
   }
 }
 @media not (min-aspect-ratio: 1/1) {

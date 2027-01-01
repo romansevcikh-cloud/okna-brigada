@@ -17,6 +17,7 @@ const KRIDLA = [
 const GUMA = 0.916; // šířka gumy proti šířce obrázku stěrky
 const VYSKA_STERKY = 620 / 900; // poměr stran obrázku stěrky
 const OSA_GUMY = 0.097; // kde na výšku obrázku je guma
+const ROZBEH = 8; // po kolika bodech pohybu je jasné, kterým směrem tah vede
 const HOTOVO = 0.09; // zbytek pěny, který se už bere jako umyté okno
 
 // Tahy ukázky: odkud kam, v podílech šířky a výšky skla.
@@ -24,10 +25,11 @@ const TAHY = dotyk
   ? [0.17, 0.5, 0.83].map((y) => ({ od: [0, y], kam: [KRIDLA[0][1], y] }))
   : [0.116, 0.352].map((x) => ({ od: [x, 0], kam: [x, 1] }));
 const UHEL_TAHU = dotyk ? -Math.PI / 2 : 0;
-const ODPOCINEK = [0.77, 0.3]; // tady stěrka po ukázce čeká na návštěvníka
+const ODPOCINEK = [dotyk ? 0.68 : 0.77, 0.3]; // tady stěrka po ukázce čeká na návštěvníka
 
 let sirka, vyska, delka;
 let minule; // poslední poloha gumy na skle, null = stěrka je zvednutá
+let zacatek; // kde návštěvník začal tah
 let uhel = UHEL_TAHU; // natočení stěrky, 0 = rukojeť míří dolů
 let prevzato = false;
 
@@ -60,6 +62,7 @@ function pripravStirani() {
 
 function umisti(x, y) {
   const w = delka / GUMA;
+  sterka.style.setProperty('--uhel', `${uhel}rad`);
   sterka.style.transform = `translate(${x - w / 2}px, ${y - w * VYSKA_STERKY * OSA_GUMY}px) rotate(${uhel}rad)`;
 }
 
@@ -81,12 +84,10 @@ function setri(x, y) {
   minule = ted;
 }
 
-// Rukojeť se natáčí po směru tahu, jako když stěrku vede ruka.
-function natoc(dx, dy) {
-  const krok = Math.hypot(dx, dy);
-  if (krok < 1) return;
+// Natočí gumu napříč tahem. Tam i zpátky stírá stejně, při obratu se proto stěrka nepřetáčí.
+function natoc(dx, dy, dil = 1) {
   const rozdil = Math.atan2(dy, dx) - Math.PI / 2 - uhel;
-  uhel += Math.atan2(Math.sin(rozdil), Math.cos(rozdil)) * Math.min(1, krok / 60);
+  uhel += (rozdil - Math.PI * Math.round(rozdil / Math.PI)) * dil;
 }
 
 // Ukázka se skládá z tahů po skle a přesunů, při kterých je stěrka zvednutá.
@@ -116,7 +117,7 @@ function predved() {
     if (usek.stira) {
       if (!minule) setri(usek.od[0] * sirka, usek.od[1] * vyska); // tah začíná přesně u kraje skla
       setri(x, y);
-    } else if (useky.length === 1) uhel = UHEL_TAHU * (1 - e);
+    }
     umisti(x, y);
     if (t === 1) {
       minule = null;
@@ -135,7 +136,6 @@ function umyjHned() {
     setri(kam[0] * sirka, kam[1] * vyska);
   }
   minule = null;
-  uhel = 0;
   umisti(ODPOCINEK[0] * sirka, ODPOCINEK[1] * vyska);
 }
 
@@ -159,19 +159,54 @@ function zkontroluj(cas) {
   napoveda.textContent = 'Čisto. Teď ta vaše.';
 }
 
-sklo.addEventListener('pointerenter', () => {
+// Když návštěvník začne dřív, než ukázka skončí, pěna z levého křídla sjede sama.
+function domyjLeve() {
+  const od = performance.now();
+  requestAnimationFrame(function krok(ted) {
+    const t = Math.min(1, Math.max(0, ted - od) / 600);
+    ctx.clearRect(0, 0, KRIDLA[0][1] * sirka, rozjedAZastav(t) * vyska);
+    if (t < 1) requestAnimationFrame(krok);
+  });
+}
+
+function prevezmi() {
   prevzato = true;
   minule = null;
+  domyjLeve();
   // Stěrka ke kurzoru doklouže, neskočí.
   sterka.classList.remove('zvednuta');
   sterka.classList.add('prebira');
+  sklo.classList.add('prevzato');
   setTimeout(() => sterka.classList.remove('prebira'), 160);
-});
+}
+
+function zvedni() {
+  minule = null;
+  zacatek = null;
+}
+sklo.addEventListener('pointerenter', zvedni);
+sklo.addEventListener('pointerleave', zvedni);
 sklo.addEventListener('pointermove', (e) => {
   if (sklo.classList.contains('cisto')) return;
   const r = platno.getBoundingClientRect();
   const [x, y] = [e.clientX - r.left, e.clientY - r.top];
-  if (minule) natoc(x - minule.x, y - minule.y);
+  zacatek ??= { x, y };
+  const [dx, dy] = [x - zacatek.x, y - zacatek.y];
+  if (!prevzato) {
+    // Přejetí myší přes levé křídlo ani posun stránky prstem ukázku nepřeruší.
+    const chce = dotyk ? Math.abs(dx) >= ROZBEH && Math.abs(dx) > Math.abs(dy) : x > KRIDLA[1][0] * sirka;
+    if (!chce) return;
+    prevezmi();
+    if (!dotyk) zacatek = { x, y };
+  }
+  if (!minule) {
+    umisti(x, y);
+    if (Math.hypot(dx, dy) < ROZBEH) return;
+    if (dotyk) natoc(dx, dy);
+    setri(zacatek.x, zacatek.y);
+  }
+  const krok = Math.hypot(x - minule.x, y - minule.y);
+  if (krok >= 1) natoc(x - minule.x, y - minule.y, Math.min(1, krok / 60));
   setri(x, y);
   umisti(x, y);
   zkontroluj(e.timeStamp);

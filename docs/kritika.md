@@ -6,7 +6,7 @@ Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísn�
 | --- | --- | --- | --- |
 | Backend | 70 | 91 | 93 |
 | SEO a prodej | 86 | 94 | 98 |
-| Vzhled | 71 | | |
+| Vzhled | 71 | 90 | |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -97,6 +97,57 @@ Sliby, které musí potvrdit majitel, teď hlídá `slibyPotvrzene` v `udaje.jso
 1. Na nižších mobilech ležel odkaz „Zavolat“ přes okno. Opraveno.
 2. „Jezdím s ní“ u terasy nedávalo smysl. Přepsáno.
 3. Popis pro Facebook psal „1750“ bez mezery. Opraveno.
+
+## Vzhled, 1. kolo, 33 výtek
+
+Všechny opravené, čtyři z nich až napodruhé (body 2, 5, 6 a 7 v 2. kole).
+
+1. Na telefonu nefungoval svislý tah stěrkou, který ukázka předváděla.
+2. Pěna na nových oknech domu v kalkulačce se kvůli chybě v animaci nikdy neukázala.
+3. Po umytí úvodního okna zmizel kurzor myši.
+4. Úvod začínal čistým oknem, pěna na něj skočila až potom.
+5. Stěrka se při ukázce a při převzetí myší přemisťovala skokem.
+6. Odlesk po umytí přeběhl tak rychle, že nebyl vidět, a svítil i přes sloupek.
+7. Odměna za umytí přišla až po odjetí myší z okna.
+8. Okna při přidání létala přes fasádu mezi patry.
+9. Ve špinavé verzi terasy chyběly u trávníku dlaždice.
+10. Tašky, hřebenáč a okap na střeše domu nebyly stejně dlouhé.
+11. Levý strom u domu se na okraji rozplýval do mlhy.
+12. Pravé sloupce sekcí neměly společnou svislici.
+13. Všechny sekce měly stejné rozestupy a stejně velké nadpisy.
+14. Obrázky měly chyby a tyč nebyla všude stejná, i když seznam znaků AI tvrdil opak.
+15. Podstránky byly holé, bez patičky a s odstavci slitými dohromady.
+16. Stěrka a pěna v ceníku a na domě nešly přesně spolu.
+17. Kroužek fokusu u počtu oken zasahoval do tlačítek.
+18. Odkaz „Nechat rovnou kontakt“ měl ve stínu stromu slabý kontrast.
+19. Lampu v úvodu řezal sloupek a závěs vypadal jako laťkový plot.
+20. Stěna v úvodu byla moc zkomprimovaná a měla hranaté bloky.
+21. Na některých obrazovkách koukal pod úvodem úzký proužek další sekce.
+22. Při velkém počtu byla okna na domě drobná a některé druhy zmizely.
+23. Jediné okno na fasádě nesedělo na žádnou osu.
+24. Nápověda na mobilu byla pod levým křídlem, i když mluvila o pravém.
+25. Na malém displeji běžela ukázka z části mimo obraz.
+26. Stěrka na konci tyče v postupu přiletěla odděleně od posledního dílu.
+27. Pohyb stínu stromu se nikdy nezastavil.
+28. Na dotykovém displeji zůstávala tlačítka po klepnutí tmavší.
+29. Posuvník terasy neřekl čtečce, co číslo znamená.
+30. Mezera v ceně „1 750“ byla moc široká.
+31. Nadpisy „Do patra dosáhnu ze země“ a „Umyju vám okna“ se špatně lámaly.
+32. Levé půlky několika sekcí zůstávaly prázdné stejným způsobem.
+33. CSS mělo dlouhé řádky, nevysvětlená čísla a jedno zdvojené pravidlo.
+
+## Vzhled, 2. kolo, 10 výtek
+
+1. Ukázka v úvodu se zasekla, když přes okno jen někdo přejel. Opraveno, levé křídlo se vždycky domyje.
+2. První tah prstem setřel klín místo pruhu. Opraveno.
+3. Nadpis Ochrany údajů přišel o úpravu písma. Opraveno.
+4. Na telefonu naležato měl stín rovný střih a tlačítko bylo pod okrajem. Opraveno.
+5. Pod úvodem na mobilu koukal světlý proužek. Opraveno.
+6. Okna v přízemí a v patře měla různé měřítko a osy. Opraveno.
+7. Nové okno se na chvíli objevilo přes sousední. Opraveno.
+8. Stín stěrky se točil s ní. Opraveno.
+9. Jméno a tyč se opakovaly skoro stejnými slovy. Přepsáno.
+10. Seznam znaků AI měl jednu zastaralou větu. Opraveno.
 
 # Základní verze
 
