@@ -1007,6 +1007,12 @@ details[open]::details-content {
   }
 }
 @media (max-width: 22rem) {
+  /* Delší nápis „Přehrát znovu“ by popisek zalomil a stránka by poskočila. */
+  .pod-filmem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
   .hlavicka {
     font-size: 0.95rem;
   }

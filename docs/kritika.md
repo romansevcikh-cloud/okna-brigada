@@ -6,7 +6,7 @@ Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísn�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Backend | 70 | 91 | 93 | 98 | 95 | 99 | **100** |
 | SEO a prodej | 86 | 94 | 98 | 99 | 99 | **100** | |
-| Vzhled | 71 | 90 | 94 | 96 | 99 | | |
+| Vzhled | 71 | 90 | 94 | 96 | 99 | 99 | |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -207,6 +207,10 @@ Oba kritici napsali „HOTOVO NA 100 %“. Až po nasazení půjde ověřit doru
 
 1. Na mobilu tlačítko filmu zakrývalo roh právě umytého okna. Opraveno, je pod filmem vedle popisku.
 2. Poslední věta patičky spadla sama na druhý řádek. Opraveno, má vlastní celý řádek.
+
+## Vzhled, 6. kolo, 1 výtka
+
+1. Na displeji širokém 320 px stránka po konci filmu poskočila. Opraveno.
 
 # Základní verze
 
