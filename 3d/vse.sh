@@ -22,7 +22,7 @@ $P film_podklad.py 192 r/podklad
 $P film.py 32 r/podklad r/film 0 198
 $P obrazky.py ../web/obrazky
 $P najezd.py r/film r/film2
-F="ffmpeg -y -framerate 24 -i r/film2/%04d.png -c:v libx264 -preset veryslow -pix_fmt yuv420p -movflags +faststart -an"
+F="ffmpeg -y -framerate 24 -i r/film2/%04d.png -c:v libx264 -preset veryslow -level 4.1 -refs 4 -pix_fmt yuv420p -movflags +faststart -an"
 $F -crf 25 ../web/obrazky/film-velky.mp4
 $F -vf scale=1280:-2:flags=lanczos -crf 24 ../web/obrazky/film.mp4
 $P plakaty.py r/film2 ../web/obrazky

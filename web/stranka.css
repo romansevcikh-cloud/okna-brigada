@@ -426,15 +426,20 @@ figure {
   max-height: 92svh;
   object-fit: cover;
 }
+.pod-filmem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem max(var(--okraj), (100% - var(--sirka)) / 2);
+}
 .prehrat {
-  position: absolute;
-  right: max(var(--okraj), (100% - var(--sirka)) / 2);
-  bottom: 1.5rem;
+  flex: none;
   min-height: 2.75rem;
   border: 0;
   border-radius: 99rem;
   padding: 0.6rem 1.2rem;
-  background: rgb(255 255 255 / 0.9);
+  background: #dbe8e6;
   color: var(--text);
   font:
     620 1rem/1.2 Sofia,
@@ -444,7 +449,7 @@ figure {
 }
 @media (hover: hover) {
   .prehrat:hover {
-    background: #fff;
+    background: #c9dedb;
   }
 }
 
@@ -594,9 +599,6 @@ main > .terasy {
 .porovnani input:focus-visible + .delitko::after {
   outline: 3px solid var(--sklo);
   outline-offset: 3px;
-}
-.patro .popisek {
-  margin: 1rem max(var(--okraj), (100% - var(--sirka)) / 2);
 }
 .popisek {
   font-size: 1rem;
@@ -1107,7 +1109,8 @@ details[open]::details-content {
   .pocet button {
     border: 1px solid;
   }
-  .tlacitko {
+  .tlacitko,
+  .prehrat {
     border: 1px solid;
   }
   .pocet button,

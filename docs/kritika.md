@@ -2,11 +2,11 @@
 
 Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísnější kritiky. Každý ho vrací, dokud neřekne „hotovo na 100 %“. Údaje, které může dodat jen majitel, se nepočítají.
 
-| Kritik | 1. kolo | 2. kolo | 3. kolo | 4. kolo | 5. kolo |
-| --- | --- | --- | --- | --- | --- |
-| Backend | 70 | 91 | 93 | 98 | 95 |
-| SEO a prodej | 86 | 94 | 98 | 99 | 99 |
-| Vzhled | 71 | 90 | 94 | 96 | |
+| Kritik | 1. kolo | 2. kolo | 3. kolo | 4. kolo | 5. kolo | 6. kolo | 7. kolo |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Backend | 70 | 91 | 93 | 98 | 95 | 99 | **100** |
+| SEO a prodej | 86 | 94 | 98 | 99 | 99 | **100** | |
+| Vzhled | 71 | 90 | 94 | 96 | 99 | | |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -198,6 +198,15 @@ Skóre kleslo, protože přibyl skutečný film.
 ## Backend, 6. kolo, 99 %, 1 výtka
 
 1. Po výměně filmu mohl prohlížeč slepit kus starého a kus nového souboru. Opraveno (`If-Range`), hlídá to test.
+
+## Backend, 7. kolo, a SEO a prodej, 6. kolo: hotovo na 100 %
+
+Oba kritici napsali „HOTOVO NA 100 %“. Až po nasazení půjde ověřit doručení poptávky e-mailem, film na skutečném iPhonu, náhled na Facebooku a test strukturovaných dat od Googlu.
+
+## Vzhled, 5. kolo, 2 výtky
+
+1. Na mobilu tlačítko filmu zakrývalo roh právě umytého okna. Opraveno, je pod filmem vedle popisku.
+2. Poslední věta patičky spadla sama na druhý řádek. Opraveno, má vlastní celý řádek.
 
 # Základní verze
 

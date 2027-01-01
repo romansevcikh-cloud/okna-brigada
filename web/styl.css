@@ -222,6 +222,10 @@ main > .vedlejsi {
 .paticka p {
   max-width: 26rem;
 }
+.paticka .modely {
+  flex-basis: 100%;
+  max-width: none;
+}
 :where(a[href^='tel:'], a[href^='mailto:'], .paticka a, .odeslat a) {
   display: inline-block;
   padding-block: 0.6rem;
