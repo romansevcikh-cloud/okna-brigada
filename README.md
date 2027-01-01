@@ -40,7 +40,8 @@ EMAIL_KOMU=tvuj@email.cz
 - `web/` stránky, obrázky, styly (`styl.css` společné věci, `uvod.css` první obrazovka, `stranka.css` zbytek) a skripty: `okno.js` (umývací okno v úvodu), `kalkulacka.js` a `dum.js` (cena a dům vedle ní), `poptavka.js` (formulář), `pohyb.js` (film a stírání), `terasa.js` (posuvník)
 - `web/_headers` bezpečnostní hlavičky a ukládání do mezipaměti
 - `src/worker.js` příjem poptávky, `src/poptavka.js` kontrola polí a text e-mailu, `src/resend.js` odeslání
-- `web/telefon.js` kontrola telefonu, kterou používá formulář i server
+- `web/poptavka.js` formulář, `web/odeslani.js` jeho odeslání, `web/telefon.js` kontrola telefonu (používá ji i server)
+- `web/zobrazeni.js` spustí animaci, až když je vidět
 - `src/udaje.js` doplnění údajů do stránek, `src/typografie.mjs` pevné mezery
 - `build.mjs` sestaví web do `dist/`, `nahled.mjs` z něj udělá náhled
 - `wrangler.jsonc` nastavení Cloudflare

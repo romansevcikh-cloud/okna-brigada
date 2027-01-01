@@ -37,14 +37,18 @@ export const chybejici = (udaje) => [
   ...(udaje.slibyPotvrzene === true ? [] : ['slibyPotvrzene']),
 ].map((k) => POPISKY[k] ?? k);
 
+const cislo = (v) => v.toLocaleString('cs-CZ');
+
 export function dopln(text, udaje) {
   const chybi = new Set(chybejici(udaje));
+  const ukazkaCena = Math.max(udaje.minimum, Math.round((UKAZKA.m2 * udaje.cenaObe) / 50) * 50);
   const hodnoty = {
     ...udaje,
-    telefonOdkaz: String(udaje.telefon).replace(/\s/g, ''),
+    telefonOdkaz: String(udaje.telefon).replace(/[^\d+]/g, ''),
     web: udaje.domena ? `https://${udaje.domena}` : 'https://example.com',
     ukazkaOken: UKAZKA.oken,
-    ukazkaCena: Math.max(udaje.minimum, Math.round((UKAZKA.m2 * udaje.cenaObe) / 50) * 50),
+    ukazkaCena,
+    ukazkaCenaText: cislo(ukazkaCena), // do popisu stránky s mezerou, pro výpočty bez ní
     // Dokud něco chybí, vyhledávače web neindexují.
     robots: chybi.size ? 'noindex' : 'index, follow',
   };
@@ -52,7 +56,7 @@ export function dopln(text, udaje) {
     if (!(k in hodnoty)) throw new Error(`Neznámý údaj {{${k}}}`);
     return chybi.has(POPISKY[k] ?? k) ? '' : hodnoty[k];
   };
-  const viditelna = (v) => (typeof v === 'number' ? v.toLocaleString('cs-CZ') : v);
+  const viditelna = (v) => (typeof v === 'number' ? cislo(v) : v);
   return text
     .replace(/\{\{=(\w+)\}\}/g, (_, k) => hodnota(k) || `[${POPISKY[k] ?? k}]`) // atributy a JSON
     .replace(/\{\{(\w+)\}\}/g, (_, k) => viditelna(hodnota(k)) || `<mark class="chybi">[${POPISKY[k] ?? k}]</mark>`);

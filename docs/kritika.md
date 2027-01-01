@@ -2,11 +2,11 @@
 
 Po základní verzi (níž) dostal web nový vzhled a tři samostatné, přísnější kritiky. Každý ho vrací, dokud neřekne „hotovo na 100 %“. Údaje, které může dodat jen majitel, se nepočítají.
 
-| Kritik | 1. kolo | 2. kolo |
-| --- | --- | --- |
-| Backend | 70 | 91 |
-| SEO a prodej | 86 | 94 |
-| Vzhled | 71 | |
+| Kritik | 1. kolo | 2. kolo | 3. kolo |
+| --- | --- | --- | --- |
+| Backend | 70 | 91 | 93 |
+| SEO a prodej | 86 | 94 | 98 |
+| Vzhled | 71 | | |
 
 ## Backend, 1. kolo, 22 výtek
 
@@ -49,6 +49,14 @@ Původních 22 potvrdil jako opravené, pět z nich jen zčásti (body 1 až 4 a
 10. Pomalý Resend mohl zákazníkovi ukázat chybu, i když e-mail odešel. Opraveno, čeká tři vteřiny.
 11. Návod neřekl, co odpovědět při zakládání Workeru. Doplněno.
 
+## Backend, 3. kolo, 5 výtek
+
+1. Test ostrého sestavení by spadl i s hotovým filmem a zastavil nasazení. Opraveno.
+2. Testy nehlídaly samotný formulář. Opraveno, zkouší chybu, poděkování i opravu telefonu.
+3. Telefon majitele se slovy by rozbil odkaz k volání. Opraveno.
+4. Špatně napsaný údaj se hlásil jako chybějící. Opraveno.
+5. V README chyběly dva soubory. Doplněno.
+
 ## SEO a prodej, 1. kolo, 19 výtek
 
 1. Na mobilu nedržela cena dole na obrazovce. Opraveno.
@@ -83,6 +91,12 @@ Původních 22 potvrdil jako opravené, pět z nich jen zčásti (body 1 až 4 a
 11. Povinná „ulice v Černošicích“ odrazovala lidi z okolí. Opraveno.
 
 Sliby, které musí potvrdit majitel, teď hlídá `slibyPotvrzene` v `udaje.json`: bez něj web nejde nasadit.
+
+## SEO a prodej, 3. kolo, 3 výtky
+
+1. Na nižších mobilech ležel odkaz „Zavolat“ přes okno. Opraveno.
+2. „Jezdím s ní“ u terasy nedávalo smysl. Přepsáno.
+3. Popis pro Facebook psal „1750“ bez mezery. Opraveno.
 
 # Základní verze
 

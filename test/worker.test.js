@@ -65,7 +65,7 @@ test('neúplný telefon poptávku zastaví', async (t) => {
 
 test('v e-mailu je celá poptávka', async (t) => {
   const volani = resend(t, 200);
-  const pole = { ulice: 'Karlštejnská 1234, Všenory', sluzba: 'Okna z obou stran', odhad: 'Okna z obou stran: 8× běžné okno, asi 1 450 Kč', poznamka: 'V patře jsou žaluzie.' };
+  const pole = { ulice: 'Karlštejnská 1234, Všenory', sluzba: 'Okna i terasa', odhad: 'Okna z obou stran: 8× běžné okno, asi 1 450 Kč', poznamka: 'V patře jsou žaluzie.' };
   await posli(poptavka(pole));
   const { text } = JSON.parse(volani[0].body);
   for (const hodnota of Object.values(pole)) assert.ok(text.includes(hodnota), hodnota);
@@ -132,8 +132,9 @@ test('když e-mail neodejde, zákazník to ví a do logu nejdou osobní údaje',
   const volani = resend(t, 401);
   assert.equal((await posli(poptavka())).status, 502);
   assert.equal(volani.length, 1, 'špatný klíč se znovu nezkouší');
-  resend(t, 500);
+  const vypadek = resend(t, 500);
   assert.equal((await posli(poptavka())).status, 502);
+  assert.equal(vypadek.length, 2, 'výpadek se zkouší jen dvakrát');
   assert.deepEqual(log.mock.calls.map((c) => c.arguments), [['poptavka_neodeslana', '401 duvod'], ['poptavka_neodeslana', '500 duvod']]);
 });
 

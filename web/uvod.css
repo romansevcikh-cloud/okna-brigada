@@ -185,10 +185,10 @@ h1 {
   }
 }
 @media not (min-aspect-ratio: 1/1) {
-  /* Obrázek na výšku je široký jako displej, sklo začíná v polovině. Nad ním musí zbýt 28rem na text. */
+  /* Obrázek na výšku je široký jako displej, sklo začíná v polovině. Nad ním musí zbýt 31rem na text. */
   main > .uvod {
     align-items: start;
-    min-height: max(100svh, 87vw + 28rem);
+    min-height: max(100svh, 87vw + 31rem);
   }
   .scena {
     --sx: 13.71%;

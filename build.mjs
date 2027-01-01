@@ -27,5 +27,5 @@ const odkazy = readdirSync('dist')
   .flatMap((f) => [...readFileSync(`dist/${f}`, 'utf8').matchAll(ODKAZ)].map(([, soubor]) => soubor));
 for (const soubor of new Set(odkazy)) if (!existsSync(`dist/${soubor}`)) chybi.push(`soubor ${soubor}`);
 
-if (chybi.length) console.log(`Na webu zatím chybí: ${chybi.join(', ')}`);
+if (chybi.length) console.error(`Na webu chybí nebo je špatně napsané: ${chybi.join(', ')}`);
 if (chybi.length && process.argv.includes('--ostra')) process.exit(1);

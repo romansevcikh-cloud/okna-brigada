@@ -20,6 +20,7 @@ test('chybějící údaj se vyznačí a web se neindexuje, úplný ano', () => {
   const hotovy = dopln(html, plne);
   assert.match(hotovy, /content="index, follow"/);
   assert.match(hotovy, /tel:777123456/);
+  assert.match(dopln(html, { ...plne, telefon: 'tel. +420 777–123–456' }), /"tel:\+420777123456"/);
   assert.doesNotMatch(hotovy, /\{\{/);
   const [web, firma] = [...hotovy.matchAll(/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   assert.equal(web.url, 'https://okna.cz/');
