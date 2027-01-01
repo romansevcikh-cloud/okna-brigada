@@ -1118,3 +1118,16 @@ details[open]::details-content {
     outline: 3px solid Highlight;
   }
 }
+
+/* Bez JavaScriptu nemá smysl nic, co se ovládá skriptem. */
+@media (scripting: none) {
+  .cena {
+    padding-bottom: 2.5rem;
+  }
+  .cena .podnadpis,
+  .dum,
+  .kalkulacka,
+  .prehrat {
+    display: none;
+  }
+}
